@@ -17,6 +17,14 @@ const engineeringSteps = [
   ["Evolve", "Learn from production, feedback, failures, and costs."],
 ];
 
+const challenges = [
+  ["01", "Your AI demo works. Production is another story.", "Find the failure modes, define meaningful evaluations, and build the controls that make AI dependable."],
+  ["02", "You have a complex idea, but no clear technical path.", "Turn ambiguity into a practical architecture, test the assumptions, and build a product around the real problem."],
+  ["03", "You need someone to challenge the architecture.", "Get an independent, hands-on engineering perspective on trade-offs, reliability, and what is worth building next."],
+];
+
+const contactHref = "mailto:hello@gaddyh.dev?subject=Let%27s%20discuss%20a%20technical%20challenge";
+
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true" className={diagonal ? "arrow arrow-diagonal" : "arrow"}>↗</span>;
 }
@@ -75,18 +83,25 @@ export default function Home() {
           <a href="#work">Work</a>
           <a href="#approach">Approach</a>
           <a href="#about">About</a>
-          <a className="nav-contact" href="mailto:hello@gaddyh.dev">Contact <Arrow /></a>
+          <a className="nav-contact nav-cta" href={contactHref}>Let&apos;s talk <Arrow /></a>
         </nav>
       </header>
 
       <section id="top" className="hero shell">
         <div className="hero-kicker"><span className="kicker-line" /> AI SYSTEMS ARCHITECT · PRODUCT ENGINEER</div>
-        <h1>I turn complexity into<br /><em>intelligent, reliable systems.</em></h1>
+        <h1>I question assumptions.<br /><em>I build what holds up.</em></h1>
         <div className="hero-bottom">
-          <p className="hero-copy">I design and build production-grade AI systems at the intersection of intelligence, software architecture, and product development. From ambiguous problems to working products — designed to be reliable, measurable, and scalable.</p>
-          <div className="hero-actions"><a className="text-link link-primary" href="#work">Explore my work <Arrow /></a><a className="text-link" href="mailto:hello@gaddyh.dev">Let&apos;s talk <Arrow /></a></div>
+          <p className="hero-copy">I turn difficult, ambiguous problems into reliable AI systems and real products. I dig into the details, challenge the obvious answers, and test what matters — from architecture to production.</p>
+          <div className="hero-conversion"><div className="hero-actions"><a className="primary-cta" href={contactHref}>Discuss your challenge <Arrow /></a><a className="text-link" href="#work">Explore my work <Arrow /></a></div><p className="cta-note">No technical brief needed. Start with the problem.</p></div>
         </div>
         <div className="hero-meta"><span>25+ years building software</span><span>End-to-end product ownership</span><span>Based in Israel · Working worldwide</span></div>
+      </section>
+
+      <section className="challenge-section shell section-rule" aria-labelledby="challenge-heading">
+        <p className="eyebrow">WHEN TO BRING ME IN</p>
+        <h2 id="challenge-heading">Hard problems are<br /><em>where I do my best work.</em></h2>
+        <div className="challenge-grid">{challenges.map(([number, title, copy]) => <article key={number}><span className="service-number">{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+        <a className="primary-cta" href={contactHref}>Tell me what you&apos;re working on <Arrow /></a>
       </section>
 
       <section id="work" className="work-section shell section-rule">
@@ -116,16 +131,16 @@ export default function Home() {
 
       <section id="approach" className="proof-section shell section-rule" aria-labelledby="engineering-title">
         <div className="proof-panel">
-          <p className="proof-eyebrow">BEYOND THE DEMO</p>
+          <p className="proof-eyebrow">RIGOR OVER REASSURANCE</p>
           <h2 id="engineering-title">The hard part isn&apos;t making AI work once. <em>It&apos;s making it reliable.</em></h2>
-          <p className="proof-intro">AI quality is an engineering discipline. I use evaluation-driven development (EDD) to define what good behavior looks like, measure it against real cases, and improve the system without losing previously validated behavior.</p>
+          <p className="proof-intro">I&apos;m deliberately skeptical of first answers, including my own. I follow failures to their root cause, ask what the evidence actually supports, and verify assumptions before building on them. AI quality is an engineering discipline. I use evaluation-driven development (EDD) to define what good behavior looks like, measure it against real cases, and improve the system without losing previously validated behavior.</p>
           <div className="proof-grid">
             <div><span>01 /</span><h3>Durable execution</h3><p>Temporal workflows, retries, timeouts, and recovery.</p></div>
             <div><span>02 /</span><h3>Evaluation-driven AI</h3><p>Structured outputs, golden datasets, independent judges, and regression tests.</p></div>
             <div><span>03 /</span><h3>Persistent systems</h3><p>PostgreSQL, Redis, event ingestion, and deduplication.</p></div>
             <div><span>04 /</span><h3>Traceable decisions</h3><p>Decision evidence, operational telemetry, and delivery outcomes.</p></div>
           </div>
-          <div className="methodology"><h3>From ambiguity to architecture.</h3><ol className="method-grid">{engineeringSteps.map(([title, copy], i) => <li key={title}><span>{String(i + 1).padStart(2, "0")}</span><h4>{title}</h4><p>{copy}</p></li>)}</ol><p className="method-loop">Production feedback informs the next iteration.</p></div>
+          <div className="rigor-grid"><div><h3>Question the premise.</h3><p>Are we solving the right problem? What are we assuming without evidence?</p></div><div><h3>Follow the evidence.</h3><p>Inspect real inputs, edge cases, system behavior, and root causes — not just successful demos.</p></div><div><h3>Prove the improvement.</h3><p>Use explicit expectations and regression tests to check whether a change actually makes the system better.</p></div></div><div className="methodology"><h3>From ambiguity to architecture.</h3><ol className="method-grid">{engineeringSteps.map(([title, copy], i) => <li key={title}><span>{String(i + 1).padStart(2, "0")}</span><h4>{title}</h4><p>{copy}</p></li>)}</ol><p className="method-loop">Production feedback informs the next iteration.</p></div>
           <a className="proof-link" href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">Explore my engineering on GitHub <Arrow /></a>
         </div>
       </section>
@@ -142,10 +157,10 @@ export default function Home() {
 
       <section id="about" className="about-section shell section-rule">
         <SectionIntro index="04" eyebrow="ABOUT ME" title="Engineering with perspective." />
-        <div className="about-content"><p className="about-lede">Experienced engineering. AI-native thinking.</p><div className="about-copy"><p>I&apos;m Gaddy, a software engineer and systems architect with over 25 years of experience. My strength is transforming complex, often ambiguous problems into structured, reliable systems.</p><p>I work across the entire product lifecycle — from challenging initial assumptions and defining architecture to implementation, evaluation, deployment, and continuous improvement.</p><p>I&apos;m particularly interested in problems where the solution isn&apos;t obvious, where AI alone isn&apos;t enough, and where engineering judgment makes the difference between a promising prototype and a dependable product.</p><p><a className="text-link" href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">View my GitHub <Arrow /></a></p></div></div>
+        <div className="about-content"><p className="about-lede">Curious by nature. Skeptical by discipline. Hands-on by choice.</p><div className="about-copy"><p>I&apos;m Gaddy, a software engineer and systems architect with over 25 years of experience. My strength is transforming complex, often ambiguous problems into structured, reliable systems.</p><p>I work across the entire product lifecycle — from challenging initial assumptions and defining architecture to implementation, evaluation, deployment, and continuous improvement.</p><p>I&apos;m particularly interested in problems where the solution isn&apos;t obvious, where AI alone isn&apos;t enough, and where engineering judgment makes the difference between a promising prototype and a dependable product.</p><p><a className="text-link" href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">View my GitHub <Arrow /></a></p></div></div>
       </section>
 
-      <section id="contact" className="contact-section shell"><div className="contact-label">05 <span>LET&apos;S BUILD SOMETHING</span></div><h2>Let&apos;s build something<br /><em>that works.</em></h2><p>If you&apos;re facing a complex technical challenge, building an AI product from scratch, or bringing an existing system into production, I&apos;d love to hear what you&apos;re working on.</p><a className="contact-link" href="mailto:hello@gaddyh.dev">Get in touch <Arrow diagonal /></a></section>
+      <section id="contact" className="contact-section shell"><div className="contact-label">05 <span>LET&apos;S BUILD SOMETHING</span></div><h2>Bring me the problem.<br /><em>We&apos;ll question the rest.</em></h2><p>If you&apos;re facing a complex technical challenge, building an AI product from scratch, or bringing an existing system into production, I&apos;d love to hear what you&apos;re working on.</p><a className="primary-cta contact-cta" href={contactHref}>Discuss your challenge <Arrow diagonal /></a><p className="cta-note">A short description of your challenge is enough to start.</p></section>
       <footer className="site-footer shell"><span>gaddyh. © 2026</span><span>Based in Israel · Working worldwide</span><a href="#top">Back to top ↑</a></footer>
     </main>
   );
