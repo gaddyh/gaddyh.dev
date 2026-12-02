@@ -175,3 +175,32 @@ h1 em, h2 em { color: var(--terracotta); font-style: normal; }
   .project-heading h3 { font-size: 37px; }
   .work-section, .services-section, .philosophy-section, .about-section { padding-bottom: 65px; }
 }
+
+/* Homepage positioning: preserve the existing visual system. */
+.hero-copy { max-width: 560px; }
+.hero-actions { flex-shrink: 0; }
+.flagship-visual { margin-top: 20px; }
+.flagship-details { margin-top: 20px; margin-bottom: 30px; }
+.project-grid .tamitor-visual { margin-top: 0; }
+.methodology { border-top: 1px solid #494a45; margin-top: 48px; padding-top: 30px; }
+.methodology > h3 { font-size: clamp(27px, 3vw, 42px); line-height: 1.1; }
+.method-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; margin: 25px 0 0; padding: 0; }
+.method-grid li { border-top: 1px solid #494a45; padding: 16px 0; }
+.method-grid li > span { color: #d8a38a; font-size: 11px; }
+.method-grid h4 { font-size: 23px; margin: 10px 0; }
+.method-grid p, .method-loop { color: #c0bfb8; font-size: 13px; line-height: 1.65; }
+.method-loop { margin-top: 12px; }
+.services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.service, .service + .service { border: 0; border-bottom: 1px solid var(--line); padding: 20px 25px 28px 0; min-height: auto; }
+.service:last-child { border-bottom: 1px solid var(--line); }
+@media (min-width: 701px) {
+  .hero h1 { font-size: clamp(45px, 5.2vw, 80px); }
+  .hero-bottom { gap: 30px; }
+  .project-grid .secondary-project:last-child { grid-column: auto; }
+}
+@media (max-width: 700px) {
+  .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .method-grid h4 { font-size: 21px; }
+  .hero-actions { flex-wrap: wrap; }
+  .flagship-details { margin-top: 10px; }
+}
