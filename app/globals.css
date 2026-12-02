@@ -204,3 +204,37 @@ h1 em, h2 em { color: var(--terracotta); font-style: normal; }
   .hero-actions { flex-wrap: wrap; }
   .flagship-details { margin-top: 10px; }
 }
+
+/* Homepage conversion and engineering personality. */
+.primary-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--charcoal); color: var(--paper); padding: 15px 21px; font-size: 14px; font-weight: 600; line-height: 1.4; transition: background .2s ease, transform .2s ease; }
+.primary-cta .arrow { color: #efb59b; }
+.primary-cta:hover { background: #41413e; transform: translateY(-2px); }
+.primary-cta:focus-visible, .nav-cta:focus-visible { outline: 2px solid #8f482d; outline-offset: 4px; }
+.nav-cta { border: 1px solid var(--charcoal); padding: 9px 13px; }
+.hero-conversion { flex-shrink: 0; }
+.hero-actions { align-items: center; gap: 22px; }
+.cta-note, .contact-section > .cta-note { color: #625e57; font-size: 12px; line-height: 1.6; margin-top: 12px; }
+.challenge-section { padding-top: 35px; padding-bottom: 65px; }
+.challenge-section > h2 { font-size: clamp(36px, 4.8vw, 68px); line-height: 1.06; margin-top: 18px; }
+.challenge-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 35px 0; }
+.challenge-grid article { border-top: 2px solid var(--charcoal); padding: 20px 0; }
+.challenge-grid h3 { font-size: clamp(24px, 2.5vw, 34px); line-height: 1.12; margin: 18px 0 12px; }
+.challenge-grid p { color: #625e57; font-size: 14px; line-height: 1.7; max-width: 360px; }
+.rigor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.rigor-grid > div { border-left: 2px solid #d8a38a; padding-left: 16px; }
+.rigor-grid h3 { font-size: 24px; line-height: 1.15; margin-bottom: 10px; }
+.rigor-grid p { color: #c0bfb8; font-size: 13px; line-height: 1.65; }
+.contact-cta { margin-top: 30px; }
+@media (min-width: 701px) and (max-width: 1000px) {
+  .hero-bottom { align-items: flex-start; flex-direction: column; gap: 24px; }
+}
+@media (max-width: 700px) {
+  .hero-conversion { margin-top: 28px; }
+  .hero-conversion .hero-actions { margin-top: 0; gap: 16px; }
+  .challenge-grid, .rigor-grid { grid-template-columns: 1fr; gap: 18px; }
+  .challenge-section { padding-bottom: 45px; }
+  .challenge-grid { margin: 25px 0; }
+  .challenge-grid article { padding: 16px 0 8px; }
+  .contact-section h2 { font-size: clamp(40px, 11vw, 60px); }
+}
+@media (prefers-reduced-motion: reduce) { .primary-cta:hover { transform: none; } }
