@@ -257,3 +257,10 @@ h1 em, h2 em { color: var(--terracotta); font-style: normal; }
   .hero-art { aspect-ratio: 1.5; }
   .hero-with-art .hero-meta { margin-top: 28px; }
 }
+
+/* Contact options share the portfolio's visual language. */
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.secondary-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--charcoal); color: var(--charcoal); padding: 14px 18px; font-size: 14px; font-weight: 600; line-height: 1.4; transition: background .2s ease; }
+.secondary-cta:hover { background: var(--soft); }
+.secondary-cta:focus-visible { outline: 2px solid #8f482d; outline-offset: 4px; }
+.hero-work-link { margin-top: 18px; }
