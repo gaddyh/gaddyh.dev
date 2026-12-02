@@ -266,7 +266,7 @@ h1 em, h2 em { color: var(--terracotta); font-style: normal; }
 .hero-work-link { margin-top: 18px; }
 
 /* WhatsApp brand green with dark text for readable contrast. */
-.primary-cta.whatsapp-cta { background: #25d366; color: #10351f; }
+.primary-cta.whatsapp-cta { background: #4ade80; color: #10351f; }
 .primary-cta.whatsapp-cta .arrow { color: inherit; }
-.primary-cta.whatsapp-cta:hover { background: #20bd5a; }
+.primary-cta.whatsapp-cta:hover { background: #36ce70; }
 .primary-cta.whatsapp-cta:focus-visible { outline-color: #087b43; }
