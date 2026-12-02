@@ -11,10 +11,10 @@ export const metadata: Metadata = {
     default: "Gaddy Heineken — AI Systems Architect & Product Engineer",
     template: "%s — Gaddy Heineken",
   },
-  description: "AI systems architecture, evaluation-driven development, and end-to-end product engineering.",
+  description: "I question assumptions and build what holds up. AI systems architecture, rigorous evaluation, and hands-on product engineering.",
   openGraph: {
     title: "Gaddy Heineken — AI Systems Architect & Product Engineer",
-    description: "Turning complex problems into intelligent, reliable systems.",
+    description: "I question assumptions. I build what holds up.",
     url: "https://gaddyh.dev",
     siteName: "Gaddy Heineken",
     type: "website",
