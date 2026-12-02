@@ -25,6 +25,17 @@ const challenges = [
 
 const contactHref = "mailto:hello@gaddyh.dev?subject=Let%27s%20discuss%20a%20technical%20challenge";
 
+const whatsappHref = "https://wa.me/972546610653?text=" + encodeURIComponent("Hi Gaddy, I came across your website and would like to discuss a technical challenge with you.");
+
+function ContactActions() {
+  return (
+    <div className="contact-actions">
+      <a className="primary-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <Arrow /></a>
+      <a className="secondary-cta" href={contactHref}>Send an email <Arrow /></a>
+    </div>
+  );
+}
+
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true" className={diagonal ? "arrow arrow-diagonal" : "arrow"}>↗</span>;
 }
@@ -83,7 +94,7 @@ export default function Home() {
           <a href="#work">Work</a>
           <a href="#approach">Approach</a>
           <a href="#about">About</a>
-          <a className="nav-contact nav-cta" href={contactHref}>Let&apos;s talk <Arrow /></a>
+          <a className="nav-contact nav-cta" href="#contact">Let&apos;s talk <Arrow /></a>
         </nav>
       </header>
 
@@ -94,7 +105,7 @@ export default function Home() {
         <h1>I question assumptions.<br /><em>I build what holds up.</em></h1>
         <div className="hero-bottom">
           <p className="hero-copy">I turn difficult, ambiguous problems into reliable AI systems and real products. I dig into the details, challenge the obvious answers, and test what matters — from architecture to production.</p>
-          <div className="hero-conversion"><div className="hero-actions"><a className="primary-cta" href={contactHref}>Discuss your challenge <Arrow /></a><a className="text-link" href="#work">Explore my work <Arrow /></a></div><p className="cta-note">No technical brief needed. Start with the problem.</p></div>
+          <div className="hero-conversion"><ContactActions /><a className="text-link hero-work-link" href="#work">Explore my work <Arrow /></a><p className="cta-note">No technical brief needed. Start with the problem.</p></div>
         </div>
           </div>
           <div className="hero-art" aria-hidden="true" style={{ backgroundImage: "url('/hero-engineering.webp')" }} />
@@ -106,7 +117,7 @@ export default function Home() {
         <p className="eyebrow">WHEN TO BRING ME IN</p>
         <h2 id="challenge-heading">Hard problems are<br /><em>where I do my best work.</em></h2>
         <div className="challenge-grid">{challenges.map(([number, title, copy]) => <article key={number}><span className="service-number">{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
-        <a className="primary-cta" href={contactHref}>Tell me what you&apos;re working on <Arrow /></a>
+        <ContactActions />
       </section>
 
       <section id="work" className="work-section shell section-rule">
@@ -165,7 +176,7 @@ export default function Home() {
         <div className="about-content"><p className="about-lede">Curious by nature. Skeptical by discipline. Hands-on by choice.</p><div className="about-copy"><p>I&apos;m Gaddy, a software engineer and systems architect with over 25 years of experience. My strength is transforming complex, often ambiguous problems into structured, reliable systems.</p><p>I work across the entire product lifecycle — from challenging initial assumptions and defining architecture to implementation, evaluation, deployment, and continuous improvement.</p><p>I&apos;m particularly interested in problems where the solution isn&apos;t obvious, where AI alone isn&apos;t enough, and where engineering judgment makes the difference between a promising prototype and a dependable product.</p><p><a className="text-link" href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">View my GitHub <Arrow /></a></p></div></div>
       </section>
 
-      <section id="contact" className="contact-section shell"><div className="contact-label">05 <span>LET&apos;S BUILD SOMETHING</span></div><h2>Bring me the problem.<br /><em>We&apos;ll question the rest.</em></h2><p>If you&apos;re facing a complex technical challenge, building an AI product from scratch, or bringing an existing system into production, I&apos;d love to hear what you&apos;re working on.</p><a className="primary-cta contact-cta" href={contactHref}>Discuss your challenge <Arrow diagonal /></a><p className="cta-note">A short description of your challenge is enough to start.</p></section>
+      <section id="contact" className="contact-section shell"><div className="contact-label">05 <span>LET&apos;S BUILD SOMETHING</span></div><h2>Bring me the problem.<br /><em>We&apos;ll question the rest.</em></h2><p>If you&apos;re facing a complex technical challenge, building an AI product from scratch, or bringing an existing system into production, I&apos;d love to hear what you&apos;re working on.</p><div className="contact-cta"><ContactActions /></div><p className="cta-note">A short description of your challenge is enough to start.</p></section>
       <footer className="site-footer shell"><span>gaddyh. © 2026</span><span>Based in Israel · Working worldwide</span><a href="#top">Back to top ↑</a></footer>
     </main>
   );
