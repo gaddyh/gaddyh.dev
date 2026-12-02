@@ -30,7 +30,7 @@ const whatsappHref = "https://wa.me/972546610653?text=" + encodeURIComponent("Hi
 function ContactActions() {
   return (
     <div className="contact-actions">
-      <a className="primary-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <Arrow /></a>
+      <a className="primary-cta whatsapp-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <Arrow /></a>
       <a className="secondary-cta" href={contactHref}>Send an email <Arrow /></a>
     </div>
   );
