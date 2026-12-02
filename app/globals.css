@@ -264,3 +264,9 @@ h1 em, h2 em { color: var(--terracotta); font-style: normal; }
 .secondary-cta:hover { background: var(--soft); }
 .secondary-cta:focus-visible { outline: 2px solid #8f482d; outline-offset: 4px; }
 .hero-work-link { margin-top: 18px; }
+
+/* WhatsApp brand green with dark text for readable contrast. */
+.primary-cta.whatsapp-cta { background: #25d366; color: #10351f; }
+.primary-cta.whatsapp-cta .arrow { color: inherit; }
+.primary-cta.whatsapp-cta:hover { background: #20bd5a; }
+.primary-cta.whatsapp-cta:focus-visible { outline-color: #087b43; }
