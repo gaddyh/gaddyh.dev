@@ -1,21 +1,20 @@
 import Image from "next/image";
 
 const services = [
-  {
-    number: "01",
-    title: "AI Agents &\nIntelligent Automation",
-    copy: "AI systems that interpret requests, use tools, interact with business data, and execute multi-step workflows. Examples: booking assistants, CRM automation, and messaging workflows.",
-  },
-  {
-    number: "02",
-    title: "Complete AI\nProducts",
-    copy: "From early prototype to production deployment. Backend architecture, application logic, AI integration, APIs, and user-facing experiences. Examples: AI SaaS prototypes and intelligent assistants.",
-  },
-  {
-    number: "03",
-    title: "Reliable Backend\n& Integrations",
-    copy: "Event-driven systems, durable workflows, third-party APIs, observability, and failure recovery. Examples: agent debugging and workflow hardening.",
-  },
+  { number: "01", title: "AI Systems\nArchitecture", copy: "Turn ambiguous requirements into explicit contracts, decision boundaries, persistent state, and dependable execution." },
+  { number: "02", title: "Zero-to-One\nProduct Engineering", copy: "Own the journey from problem discovery and product design to implementation, deployment, and real user feedback." },
+  { number: "03", title: "AI Evaluation\n& Reliability", copy: "Define expected behavior, build golden datasets, evaluate model outputs, and turn failures into regression tests." },
+  { number: "04", title: "Production AI\nEngineering", copy: "Build recoverable event-driven systems, reliable integrations, observable infrastructure, and cost-aware AI pipelines." },
+  { number: "05", title: "Technical Leadership\n& Advisory", copy: "Challenge assumptions, evaluate architecture and technical trade-offs, and help teams move from prototypes to sustainable products." },
+];
+
+const engineeringSteps = [
+  ["Understand", "Identify the actual problem and the decisions that matter."],
+  ["Model", "Make uncertainty, constraints, and expected behavior explicit."],
+  ["Architect", "Define system boundaries, contracts, state, and recovery."],
+  ["Build", "Combine probabilistic intelligence with deterministic execution."],
+  ["Evaluate", "Test behavior against real cases and explicit expectations."],
+  ["Evolve", "Learn from production, feedback, failures, and costs."],
 ];
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -74,54 +73,65 @@ export default function Home() {
         <a href="#top" className="wordmark" aria-label="Gaddy H homepage">gaddyh<span>.</span></a>
         <nav aria-label="Primary navigation">
           <a href="#work">Work</a>
+          <a href="#approach">Approach</a>
           <a href="#about">About</a>
           <a className="nav-contact" href="mailto:hello@gaddyh.dev">Contact <Arrow /></a>
         </nav>
       </header>
 
       <section id="top" className="hero shell">
-        <div className="hero-kicker"><span className="kicker-line" /> INDEPENDENT AI ENGINEER · PRODUCT BUILDER</div>
-        <h1>I turn complex ideas<br /><em>into products that work.</em></h1>
+        <div className="hero-kicker"><span className="kicker-line" /> AI SYSTEMS ARCHITECT · PRODUCT ENGINEER</div>
+        <h1>I turn complexity into<br /><em>intelligent, reliable systems.</em></h1>
         <div className="hero-bottom">
-          <p className="hero-copy">I design, build, and ship AI-powered software — from intelligent agents and automation to reliable backends and complete applications.</p>
+          <p className="hero-copy">I design and build production-grade AI systems at the intersection of intelligence, software architecture, and product development. From ambiguous problems to working products — designed to be reliable, measurable, and scalable.</p>
           <div className="hero-actions"><a className="text-link link-primary" href="#work">Explore my work <Arrow /></a><a className="text-link" href="mailto:hello@gaddyh.dev">Let&apos;s talk <Arrow /></a></div>
         </div>
-        <div className="hero-meta"><span>25+ years building software</span><span>Based in Israel · Working worldwide</span></div>
+        <div className="hero-meta"><span>25+ years building software</span><span>End-to-end product ownership</span><span>Based in Israel · Working worldwide</span></div>
       </section>
 
       <section id="work" className="work-section shell section-rule">
         <SectionIntro index="01" eyebrow="SELECTED WORK" title="Products built for the real world." />
         <article className="featured-project">
-          <div className="project-heading"><div><span className="project-number">01 / 04</span><h3>TamiTor</h3></div><span className="project-type">AI SCHEDULING</span></div>
-          <TamitorVisual />
-          <div className="project-story"><div><span className="story-label">01 — FEATURED PROJECT</span><h4>An AI assistant that handles appointments from conversation to calendar.</h4></div><div><p>A conversational scheduling system that understands customer requests, checks availability, manages booking workflows, and integrates with real business calendars.</p><a className="text-link" href="/work/tamitor">Explore the case study <Arrow /></a></div></div>
-          <div className="tech-list"><span>Python</span><span>Temporal</span><span>OpenAI</span><span>Google Calendar</span><span>WhatsApp</span></div>
+          <div className="project-heading"><div><span className="project-number">01 / 04</span><h3>Echo Guard</h3></div><span className="project-type">AI SAFETY · PILOT</span></div>
+          <div className="flagship-visual"><ProjectVisual variant="guard" /></div>
+          <div className="project-story"><div><span className="story-label">FLAGSHIP CASE STUDY</span><h4>Making meaningful safety decisions under uncertainty.</h4></div><div><p>An AI safety pilot that analyzes messaging context for potential safety concerns and helps parents recognize when intervention may be appropriate. The challenge is balancing meaningful alerts with uncertainty and unnecessary interruptions.</p><a className="text-link" href="/guard">Visit Echo Guard <Arrow /></a></div></div>
+          <div className="highlight-grid flagship-details">
+            {[
+              ["Event-driven architecture", "Continuous ingestion, deduplication, contextual processing, and persistent state."],
+              ["AI under uncertainty", "Explicit positive, negative, and inconclusive assessments instead of forced binary decisions."],
+              ["Evaluation-driven engineering", "Golden datasets, independent LLM judges, regression cases, and feedback loops."],
+              ["Production ownership", "Messaging workers, session ownership, failure recovery, and operational telemetry."],
+              ["Commercial viability", "Model selection, inference costs, infrastructure capacity, and unit economics."],
+            ].map(([title, copy]) => <article key={title}><span className="highlight-line" /><h3>{title}</h3><p>{copy}</p></article>)}
+          </div>
+          <div className="tech-list"><span>Python</span><span>PostgreSQL</span><span>LLM evaluation</span><span>Event-driven systems</span></div>
         </article>
         <div className="project-grid">
-          <article className="secondary-project"><ProjectVisual variant="barcode" /><div className="secondary-heading"><div><span className="project-number">02 / 04</span><h3>Barcode Scanner</h3></div><span className="project-type">ERP AUTOMATION</span></div><p>A scanning system that detects barcodes from box photos and turns them into structured business data.</p><a className="preview-link" href="https://github.com/gaddyh/barcode-scanner" target="_blank" rel="noopener noreferrer">View project code <span>↗</span></a></article>
-          <article className="secondary-project"><ProjectVisual variant="echo" /><div className="secondary-heading"><div><span className="project-number">03 / 04</span><h3>Echo</h3></div><span className="project-type">CONVERSATION INTELLIGENCE</span></div><p>An AI messaging assistant that identifies conversations needing a response, analyzes context, and turns overlooked messages into actionable follow-ups.</p><a className="preview-link" href="https://github.com/gaddyh/echo-v2" target="_blank" rel="noopener noreferrer">Explore the repository <span>↗</span></a></article>
-          <article className="secondary-project"><ProjectVisual variant="guard" /><div className="secondary-heading"><div><span className="project-number">04 / 04</span><h3>Echo Guard</h3></div><span className="project-type">AI SAFETY</span></div><p>An AI safety pilot that detects potential risks in children's messaging and sends privacy-conscious alerts to parents.</p><a className="preview-link" href="/guard">Visit Echo Guard <span>↗</span></a></article>
+          <article className="secondary-project"><TamitorVisual /><div className="secondary-heading"><div><span className="project-number">02 / 04</span><h3>TamiTor</h3></div><span className="project-type">AI SCHEDULING</span></div><p>A conversational scheduling system that turns customer requests into reliable booking workflows and real calendar actions.</p><a className="preview-link" href="/work/tamitor">Explore the case study <span>↗</span></a></article>
+          <article className="secondary-project"><ProjectVisual variant="barcode" /><div className="secondary-heading"><div><span className="project-number">03 / 04</span><h3>Barcode Scanner</h3></div><span className="project-type">ERP AUTOMATION</span></div><p>A scanning system that detects barcodes from box photos and turns them into structured business data.</p><a className="preview-link" href="https://github.com/gaddyh/barcode-scanner" target="_blank" rel="noopener noreferrer">View project code <span>↗</span></a></article>
+          <article className="secondary-project"><ProjectVisual variant="echo" /><div className="secondary-heading"><div><span className="project-number">04 / 04</span><h3>Echo</h3></div><span className="project-type">CONVERSATION INTELLIGENCE</span></div><p>An AI messaging assistant that identifies conversations needing a response, analyzes context, and turns overlooked messages into actionable follow-ups.</p><a className="preview-link" href="https://github.com/gaddyh/echo-v2" target="_blank" rel="noopener noreferrer">Explore the repository <span>↗</span></a></article>
         </div>
         <p className="illustration-note">Product showcase imagery is illustrative; explore the linked work for implementation details.</p>
       </section>
 
-      <section className="proof-section shell section-rule" aria-labelledby="engineering-title">
+      <section id="approach" className="proof-section shell section-rule" aria-labelledby="engineering-title">
         <div className="proof-panel">
           <p className="proof-eyebrow">BEYOND THE DEMO</p>
-          <h2 id="engineering-title">The hard part isn't making AI work once. <em>It's making it reliable.</em></h2>
-          <p className="proof-intro">I combine AI decision-making with dependable backend engineering: recoverable workflows, persistent state, real integrations, and decisions you can inspect.</p>
+          <h2 id="engineering-title">The hard part isn&apos;t making AI work once. <em>It&apos;s making it reliable.</em></h2>
+          <p className="proof-intro">AI quality is an engineering discipline. I use evaluation-driven development (EDD) to define what good behavior looks like, measure it against real cases, and improve the system without losing previously validated behavior.</p>
           <div className="proof-grid">
             <div><span>01 /</span><h3>Durable execution</h3><p>Temporal workflows, retries, timeouts, and recovery.</p></div>
-            <div><span>02 /</span><h3>Controlled AI</h3><p>Structured outputs, validation, and model evaluation.</p></div>
+            <div><span>02 /</span><h3>Evaluation-driven AI</h3><p>Structured outputs, golden datasets, independent judges, and regression tests.</p></div>
             <div><span>03 /</span><h3>Persistent systems</h3><p>PostgreSQL, Redis, event ingestion, and deduplication.</p></div>
             <div><span>04 /</span><h3>Traceable decisions</h3><p>Decision evidence, operational telemetry, and delivery outcomes.</p></div>
           </div>
+          <div className="methodology"><h3>From ambiguity to architecture.</h3><ol className="method-grid">{engineeringSteps.map(([title, copy], i) => <li key={title}><span>{String(i + 1).padStart(2, "0")}</span><h4>{title}</h4><p>{copy}</p></li>)}</ol><p className="method-loop">Production feedback informs the next iteration.</p></div>
           <a className="proof-link" href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">Explore my engineering on GitHub <Arrow /></a>
         </div>
       </section>
 
       <section className="services-section shell section-rule">
-        <SectionIntro index="02" eyebrow="WHAT I BUILD" title="Useful systems, end to end." />
+        <SectionIntro index="02" eyebrow="HOW I CAN HELP" title="Own the hard problems." />
         <div className="services-grid">{services.map((service) => <article className="service" key={service.number}><span className="service-number">{service.number}</span><h3>{service.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3><p>{service.copy}</p></article>)}</div>
       </section>
 
@@ -132,10 +142,10 @@ export default function Home() {
 
       <section id="about" className="about-section shell section-rule">
         <SectionIntro index="04" eyebrow="ABOUT ME" title="Engineering with perspective." />
-        <div className="about-content"><p className="about-lede">I&apos;m Gaddy, a software engineer with over 25 years of experience building software.</p><div className="about-copy"><p>Today I focus on AI-powered applications, intelligent automation, and the engineering required to make these systems reliable in the real world.</p><p>I work across the stack — from architecture and backend infrastructure to AI systems, integrations, and complete products.</p><p>I enjoy the entire process: understanding a problem, finding a practical solution, building it, and getting it into users&apos; hands.</p><p><a className="text-link" href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">View my GitHub <Arrow /></a></p></div></div>
+        <div className="about-content"><p className="about-lede">Experienced engineering. AI-native thinking.</p><div className="about-copy"><p>I&apos;m Gaddy, a software engineer and systems architect with over 25 years of experience. My strength is transforming complex, often ambiguous problems into structured, reliable systems.</p><p>I work across the entire product lifecycle — from challenging initial assumptions and defining architecture to implementation, evaluation, deployment, and continuous improvement.</p><p>I&apos;m particularly interested in problems where the solution isn&apos;t obvious, where AI alone isn&apos;t enough, and where engineering judgment makes the difference between a promising prototype and a dependable product.</p><p><a className="text-link" href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">View my GitHub <Arrow /></a></p></div></div>
       </section>
 
-      <section id="contact" className="contact-section shell"><div className="contact-label">05 <span>LET&apos;S BUILD SOMETHING</span></div><h2>Let&apos;s build something<br /><em>that works.</em></h2><p>Whether you&apos;re exploring an AI product, automating a process, or strengthening an existing system, I&apos;d love to hear what you&apos;re working on.</p><a className="contact-link" href="mailto:hello@gaddyh.dev">Get in touch <Arrow diagonal /></a></section>
+      <section id="contact" className="contact-section shell"><div className="contact-label">05 <span>LET&apos;S BUILD SOMETHING</span></div><h2>Let&apos;s build something<br /><em>that works.</em></h2><p>If you&apos;re facing a complex technical challenge, building an AI product from scratch, or bringing an existing system into production, I&apos;d love to hear what you&apos;re working on.</p><a className="contact-link" href="mailto:hello@gaddyh.dev">Get in touch <Arrow diagonal /></a></section>
       <footer className="site-footer shell"><span>gaddyh. © 2026</span><span>Based in Israel · Working worldwide</span><a href="#top">Back to top ↑</a></footer>
     </main>
   );
