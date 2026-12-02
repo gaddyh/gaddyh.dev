@@ -87,12 +87,17 @@ export default function Home() {
         </nav>
       </header>
 
-      <section id="top" className="hero shell">
+      <section id="top" className="hero shell hero-with-art">
+        <div className="hero-layout">
+          <div className="hero-content">
         <div className="hero-kicker"><span className="kicker-line" /> AI SYSTEMS ARCHITECT · PRODUCT ENGINEER</div>
         <h1>I question assumptions.<br /><em>I build what holds up.</em></h1>
         <div className="hero-bottom">
           <p className="hero-copy">I turn difficult, ambiguous problems into reliable AI systems and real products. I dig into the details, challenge the obvious answers, and test what matters — from architecture to production.</p>
           <div className="hero-conversion"><div className="hero-actions"><a className="primary-cta" href={contactHref}>Discuss your challenge <Arrow /></a><a className="text-link" href="#work">Explore my work <Arrow /></a></div><p className="cta-note">No technical brief needed. Start with the problem.</p></div>
+        </div>
+          </div>
+          <div className="hero-art" aria-hidden="true" style={{ backgroundImage: "url('/hero-engineering.webp')" }} />
         </div>
         <div className="hero-meta"><span>25+ years building software</span><span>End-to-end product ownership</span><span>Based in Israel · Working worldwide</span></div>
       </section>
