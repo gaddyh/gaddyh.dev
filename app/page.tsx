@@ -1,183 +1,115 @@
 import Image from "next/image";
+import Link from "next/link";
+import styles from "./home.module.css";
 
 const services = [
-  { number: "01", title: "AI Systems\nArchitecture", copy: "Turn ambiguous requirements into explicit contracts, decision boundaries, persistent state, and dependable execution." },
-  { number: "02", title: "Zero-to-One\nProduct Engineering", copy: "Own the journey from problem discovery and product design to implementation, deployment, and real user feedback." },
-  { number: "03", title: "AI Evaluation\n& Reliability", copy: "Define expected behavior, build golden datasets, evaluate model outputs, and turn failures into regression tests." },
-  { number: "04", title: "Production AI\nEngineering", copy: "Build recoverable event-driven systems, reliable integrations, observable infrastructure, and cost-aware AI pipelines." },
-  { number: "05", title: "Technical Leadership\n& Advisory", copy: "Challenge assumptions, evaluate architecture and technical trade-offs, and help teams move from prototypes to sustainable products." },
+  { id: "audit", number: "01", name: "AI Reliability Audit", label: "FLAGSHIP SERVICE", price: "₪7,500", duration: "5–7 working days", description: "Find out where your AI breaks before your customers do.", items: ["Failure modes and edge-case analysis", "Starter evaluation suite with expected outcomes", "Prioritized findings and remediation roadmap"], outcome: "Know what works, what fails, and what to fix next." },
+  { id: "rescue", number: "02", name: "AI-built Code Review", label: "FOR FOUNDERS", price: "₪5,000", duration: "Scoped review", description: "Built something with AI? Get an independent engineering review before launch.", items: ["Architecture and critical workflow review", "Risk, maintainability and test gaps", "Practical launch-readiness checklist"], outcome: "A clear path from prototype to a more dependable product." },
+  { id: "cost", number: "03", name: "LLM Cost Optimization", label: "FOR LIVE PRODUCTS", price: "₪5,000", duration: "Scoped assessment", description: "Make every model call earn its place without blindly sacrificing quality.", items: ["Token usage and model selection analysis", "Caching and redundant-call opportunities", "Quality and cost comparison on agreed test cases"], outcome: "Evidence-based recommendations for lower inference costs." },
 ];
 
-const engineeringSteps = [
-  ["Understand", "Identify the actual problem and the decisions that matter."],
-  ["Model", "Make uncertainty, constraints, and expected behavior explicit."],
-  ["Architect", "Define system boundaries, contracts, state, and recovery."],
-  ["Build", "Combine probabilistic intelligence with deterministic execution."],
-  ["Evaluate", "Test behavior against real cases and explicit expectations."],
-  ["Evolve", "Learn from production, feedback, failures, and costs."],
+const projects = [
+  { name: "TamiTor", category: "AGENT WORKFLOWS", image: "/tamitor-showcase.png", description: "Conversational scheduling with structured decisions, validation and real calendar actions.", href: "/work/tamitor", link: "Read case study" },
+  { name: "Barcode Scanner", category: "BUSINESS AUTOMATION", image: "/barcode-scanner-showcase.png", description: "Turning images of boxes into structured barcode data for operational workflows.", href: "https://github.com/gaddyh/barcode-scanner", link: "Explore project" },
+  { name: "Echo", category: "CONTEXTUAL AI", image: "/og-echo.png", description: "An event-driven messaging assistant with contextual interpretation, state and actionable follow-ups.", href: "https://github.com/gaddyh/echo-v2", link: "Explore project" },
+  { name: "Echo Guard", category: "EVALUATION ENGINEERING · PILOT", image: "/og-guard-v3.png", description: "A pilot exploring safety decisions under uncertainty, golden datasets, independent judges and feedback loops.", href: "/guard", link: "Explore pilot" },
 ];
 
-const challenges = [
-  ["01", "Your AI demo works. Production is another story.", "Find the failure modes, define meaningful evaluations, and build the controls that make AI dependable."],
-  ["02", "You have a complex idea, but no clear technical path.", "Turn ambiguity into a practical architecture, test the assumptions, and build a product around the real problem."],
-  ["03", "You need someone to challenge the architecture.", "Get an independent, hands-on engineering perspective on trade-offs, reliability, and what is worth building next."],
-];
+function message(topic: string) {
+  return "https://wa.me/972546610653?text=" + encodeURIComponent("Hi Gaddy, I'd like to discuss " + topic + ".");
+}
 
-const contactHref = "mailto:hello@gaddyh.dev?subject=Let%27s%20discuss%20a%20technical%20challenge";
-
-const whatsappHref = "https://wa.me/972546610653?text=" + encodeURIComponent("Hi Gaddy, I came across your website and would like to discuss a technical challenge with you.");
+function Arrow() { return <span aria-hidden="true">↗</span>; }
 
 function ContactActions() {
-  return (
-    <div className="contact-actions">
-      <a className="primary-cta whatsapp-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <Arrow /></a>
-      <a className="secondary-cta" href={contactHref}>Send an email <Arrow /></a>
-    </div>
-  );
+  return <div className={styles.actions}>
+    <a className={styles.button} href={message("an AI engineering project")} target="_blank" rel="noopener noreferrer">Discuss your project <Arrow /></a>
+    <a className={styles.secondary} href="mailto:hello@gaddyh.dev?subject=AI%20engineering%20project">Email me <Arrow /></a>
+  </div>;
 }
 
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <span aria-hidden="true" className={diagonal ? "arrow arrow-diagonal" : "arrow"}>↗</span>;
-}
-
-function SectionIntro({ index, eyebrow, title }: { index: string; eyebrow: string; title: string }) {
-  return (
-    <div className="section-intro">
-      <span className="section-index">{index}</span>
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2>{title}</h2>
-      </div>
-    </div>
-  );
-}
-
-function TamitorVisual() {
-  return (
-    <div className="tamitor-visual" aria-label="TamiTor conversational AI scheduling showcase">
-      <Image
-        src="/tamitor-showcase.png"
-        alt="TamiTor conversational AI scheduling showcase"
-        fill
-        sizes="(max-width: 720px) 100vw, 90vw"
-        className="tamitor-image"
-      />
-    </div>
-  );
-}
-
-function ProjectVisual({ variant }: { variant: "echo" | "guard" | "barcode" }) {
-  const image = {
-    echo: ["/og-echo.png", "Echo product artwork"],
-    guard: ["/og-guard-v3.png", "Echo Guard product artwork"],
-    barcode: ["/barcode-scanner-showcase.png", "Barcode Scanner ERP automation showcase"],
-  }[variant];
-  return (
-    <div className="secondary-visual">
-      <Image
-        src={image[0]}
-        alt={image[1]}
-        fill
-        sizes="(max-width: 720px) 100vw, 50vw"
-        className="project-image"
-      />
-    </div>
-  );
-}
+const exampleCases = [
+  ["Ambiguous intent", "Ask for clarification", "PASS"],
+  ["Missing context", "Return uncertainty", "PASS"],
+  ["Invalid tool input", "Reject the action", "FAIL"],
+  ["Retry after timeout", "Avoid duplicate action", "PASS"],
+];
 
 export default function Home() {
   return (
-    <main>
-      <header className="site-header shell">
-        <a href="#top" className="wordmark" aria-label="Gaddy H homepage">gaddyh<span>.</span></a>
-        <nav aria-label="Primary navigation">
-          <a href="#work">Work</a>
-          <a href="#approach">Approach</a>
-          <a href="#about">About</a>
-          <a className="nav-contact nav-cta" href="#contact">Let&apos;s talk <Arrow /></a>
-        </nav>
+    <main className={styles.home} id="top">
+      <a className={styles.skip} href="#content">Skip to content</a>
+      <header className={styles.header}>
+        <a className={styles.brand} href="#top">gaddyh<span>.</span><small>Gaddy Henquin</small></a>
+        <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#work">Work</a><a href="#approach">Approach</a></nav>
+        <a className={styles.headerContact} href="#contact">Let&apos;s talk <Arrow /></a>
       </header>
 
-      <section id="top" className="hero shell hero-with-art">
-        <div className="hero-layout">
-          <div className="hero-content">
-        <div className="hero-kicker"><span className="kicker-line" /> AI SYSTEMS ARCHITECT · PRODUCT ENGINEER</div>
-        <h1>I question assumptions.<br /><em>I build what holds up.</em></h1>
-        <div className="hero-bottom">
-          <p className="hero-copy">I turn difficult, ambiguous problems into reliable AI systems and real products. I dig into the details, challenge the obvious answers, and test what matters — from architecture to production.</p>
-          <div className="hero-conversion"><ContactActions /><a className="text-link hero-work-link" href="#work">Explore my work <Arrow /></a><p className="cta-note">No technical brief needed. Start with the problem.</p></div>
+      <section className={styles.hero} id="content">
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}><span className={styles.dot} /> INDEPENDENT AI SYSTEMS ENGINEER</p>
+          <h1>Your AI works.<br /><em>But can you trust it?</em></h1>
+          <p className={styles.lead}>I help startups and product teams find hidden failures, build meaningful evaluations, and make AI systems more reliable — before and after launch.</p>
+          <ContactActions />
+          <p className={styles.note}>Direct access to a senior engineer. Clear scope. Practical deliverables.</p>
         </div>
+        <div className={styles.heroVisual}>
+          <div className={styles.visualTop}><span><i /> EVALUATION LAB</span><span>ILLUSTRATIVE</span></div>
+          <div className={styles.visualBody}>
+            <p className={styles.visualLabel}>BEHAVIOR UNDER TEST</p>
+            <h2>Evidence, not assumptions.</h2>
+            <div className={styles.metric}><div><strong>3 / 4</strong><span>example cases passed</span></div><div className={styles.meter} aria-hidden="true"><i/><i/><i/><i/></div></div>
+            <div className={styles.caseRows}>
+              {exampleCases.map(([name, expected, result]) => <div key={name} className={styles.caseRow}><div><b>{name}</b><small>{expected}</small></div><span className={result === "FAIL" ? styles.fail : styles.pass}>{result === "FAIL" ? "×" : "✓"} {result}</span></div>)}
+            </div>
+            <p className={styles.visualFoot}>01 failure → reproduce → fix → regression test</p>
           </div>
-          <div className="hero-art" aria-hidden="true" style={{ backgroundImage: "url('/hero-engineering.webp')" }} />
-        </div>
-        <div className="hero-meta"><span>25+ years building software</span><span>End-to-end product ownership</span><span>Based in Israel · Working worldwide</span></div>
-      </section>
-
-      <section className="challenge-section shell section-rule" aria-labelledby="challenge-heading">
-        <p className="eyebrow">WHEN TO BRING ME IN</p>
-        <h2 id="challenge-heading">Hard problems are<br /><em>where I do my best work.</em></h2>
-        <div className="challenge-grid">{challenges.map(([number, title, copy]) => <article key={number}><span className="service-number">{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
-        <ContactActions />
-      </section>
-
-      <section id="work" className="work-section shell section-rule">
-        <SectionIntro index="01" eyebrow="SELECTED WORK" title="Products built for the real world." />
-        <article className="featured-project">
-          <div className="project-heading"><div><span className="project-number">01 / 04</span><h3>Echo Guard</h3></div><span className="project-type">AI SAFETY · PILOT</span></div>
-          <div className="flagship-visual"><ProjectVisual variant="guard" /></div>
-          <div className="project-story"><div><span className="story-label">FLAGSHIP CASE STUDY</span><h4>Making meaningful safety decisions under uncertainty.</h4></div><div><p>An AI safety pilot that analyzes messaging context for potential safety concerns and helps parents recognize when intervention may be appropriate. The challenge is balancing meaningful alerts with uncertainty and unnecessary interruptions.</p><a className="text-link" href="/guard">Visit Echo Guard <Arrow /></a></div></div>
-          <div className="highlight-grid flagship-details">
-            {[
-              ["Event-driven architecture", "Continuous ingestion, deduplication, contextual processing, and persistent state."],
-              ["AI under uncertainty", "Explicit positive, negative, and inconclusive assessments instead of forced binary decisions."],
-              ["Evaluation-driven engineering", "Golden datasets, independent LLM judges, regression cases, and feedback loops."],
-              ["Production ownership", "Messaging workers, session ownership, failure recovery, and operational telemetry."],
-              ["Commercial viability", "Model selection, inference costs, infrastructure capacity, and unit economics."],
-            ].map(([title, copy]) => <article key={title}><span className="highlight-line" /><h3>{title}</h3><p>{copy}</p></article>)}
-          </div>
-          <div className="tech-list"><span>Python</span><span>PostgreSQL</span><span>LLM evaluation</span><span>Event-driven systems</span></div>
-        </article>
-        <div className="project-grid">
-          <article className="secondary-project"><TamitorVisual /><div className="secondary-heading"><div><span className="project-number">02 / 04</span><h3>TamiTor</h3></div><span className="project-type">AI SCHEDULING</span></div><p>A conversational scheduling system that turns customer requests into reliable booking workflows and real calendar actions.</p><a className="preview-link" href="/work/tamitor">Explore the case study <span>↗</span></a></article>
-          <article className="secondary-project"><ProjectVisual variant="barcode" /><div className="secondary-heading"><div><span className="project-number">03 / 04</span><h3>Barcode Scanner</h3></div><span className="project-type">ERP AUTOMATION</span></div><p>A scanning system that detects barcodes from box photos and turns them into structured business data.</p><a className="preview-link" href="https://github.com/gaddyh/barcode-scanner" target="_blank" rel="noopener noreferrer">View project code <span>↗</span></a></article>
-          <article className="secondary-project"><ProjectVisual variant="echo" /><div className="secondary-heading"><div><span className="project-number">04 / 04</span><h3>Echo</h3></div><span className="project-type">CONVERSATION INTELLIGENCE</span></div><p>An AI messaging assistant that identifies conversations needing a response, analyzes context, and turns overlooked messages into actionable follow-ups.</p><a className="preview-link" href="https://github.com/gaddyh/echo-v2" target="_blank" rel="noopener noreferrer">Explore the repository <span>↗</span></a></article>
-        </div>
-        <p className="illustration-note">Product showcase imagery is illustrative; explore the linked work for implementation details.</p>
-      </section>
-
-      <section id="approach" className="proof-section shell section-rule" aria-labelledby="engineering-title">
-        <div className="proof-panel">
-          <p className="proof-eyebrow">RIGOR OVER REASSURANCE</p>
-          <h2 id="engineering-title">The hard part isn&apos;t making AI work once. <em>It&apos;s making it reliable.</em></h2>
-          <p className="proof-intro">I&apos;m deliberately skeptical of first answers, including my own. I follow failures to their root cause, ask what the evidence actually supports, and verify assumptions before building on them. AI quality is an engineering discipline. I use evaluation-driven development (EDD) to define what good behavior looks like, measure it against real cases, and improve the system without losing previously validated behavior.</p>
-          <div className="proof-grid">
-            <div><span>01 /</span><h3>Durable execution</h3><p>Temporal workflows, retries, timeouts, and recovery.</p></div>
-            <div><span>02 /</span><h3>Evaluation-driven AI</h3><p>Structured outputs, golden datasets, independent judges, and regression tests.</p></div>
-            <div><span>03 /</span><h3>Persistent systems</h3><p>PostgreSQL, Redis, event ingestion, and deduplication.</p></div>
-            <div><span>04 /</span><h3>Traceable decisions</h3><p>Decision evidence, operational telemetry, and delivery outcomes.</p></div>
-          </div>
-          <div className="rigor-grid"><div><h3>Question the premise.</h3><p>Are we solving the right problem? What are we assuming without evidence?</p></div><div><h3>Follow the evidence.</h3><p>Inspect real inputs, edge cases, system behavior, and root causes — not just successful demos.</p></div><div><h3>Prove the improvement.</h3><p>Use explicit expectations and regression tests to check whether a change actually makes the system better.</p></div></div><div className="methodology"><h3>From ambiguity to architecture.</h3><ol className="method-grid">{engineeringSteps.map(([title, copy], i) => <li key={title}><span>{String(i + 1).padStart(2, "0")}</span><h4>{title}</h4><p>{copy}</p></li>)}</ol><p className="method-loop">Production feedback informs the next iteration.</p></div>
-          <a className="proof-link" href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">Explore my engineering on GitHub <Arrow /></a>
         </div>
       </section>
 
-      <section className="services-section shell section-rule">
-        <SectionIntro index="02" eyebrow="HOW I CAN HELP" title="Own the hard problems." />
-        <div className="services-grid">{services.map((service) => <article className="service" key={service.number}><span className="service-number">{service.number}</span><h3>{service.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3><p>{service.copy}</p></article>)}</div>
+      <div className={styles.credentials}><span>25+ years building software</span><span>Evaluation-driven development</span><span>Israel · Worldwide remote</span></div>
+
+      <section className={styles.section} id="services">
+        <div className={styles.sectionHead}><div><p className={styles.eyebrow}>01 / SERVICES</p><h2>Make the next step obvious.</h2></div><p>Focused freelance engagements with a defined scope, tangible deliverables and actionable findings.</p></div>
+        <div className={styles.serviceGrid}>
+          {services.map(service => <article className={styles.service} id={service.id} key={service.id}>
+            <div className={styles.cardTop}><span>{service.number}</span><span>{service.label}</span></div>
+            <h3>{service.name}</h3><p>{service.description}</p>
+            <div className={styles.price}><small>STARTING AT</small><strong>{service.price}</strong><span>{service.duration}</span></div>
+            <ul>{service.items.map(item => <li key={item}>{item}</li>)}</ul>
+            <p className={styles.outcome}>{service.outcome}</p>
+            <a href={message(service.name)} target="_blank" rel="noopener noreferrer" className={styles.serviceLink}>Discuss this service <Arrow /></a>
+          </article>)}
+        </div>
+        <p className={styles.note}>Indicative starting prices; final scope and quote agreed before work begins. Larger implementations and ongoing support can be scoped separately.</p>
       </section>
 
-      <section className="philosophy-section shell section-rule">
-        <SectionIntro index="03" eyebrow="ENGINEERING PHILOSOPHY" title="Intelligent decisions. Deterministic execution." />
-        <div className="philosophy-content"><p className="philosophy-lede">I believe AI should make software more capable, not less predictable.</p><div className="philosophy-copy"><p>My systems use language models for understanding and decision-making, while application code controls execution, validation, state, and recovery.</p><p>Because a convincing demo is easy. Building something people can actually depend on is the real engineering challenge.</p></div></div>
+      <section className={styles.method} id="approach">
+        <p className={styles.eyebrow}>02 / HOW I WORK</p>
+        <h2>I question assumptions.<br /><em>I build what holds up.</em></h2>
+        <p>I&apos;m deliberately skeptical of first answers, including my own. My approach is evaluation-driven: define expected behavior, find counterexamples, measure the result, and verify the improvement.</p>
+        <div className={styles.steps}>{[
+          ["01", "Define", "Agree on the critical behavior and what success means."],
+          ["02", "Test", "Reproduce failures with authorized, representative test cases."],
+          ["03", "Prioritize", "Separate real risks from noise and identify the highest-value fixes."],
+          ["04", "Verify", "Compare results and leave a repeatable test process."],
+        ].map(([n,title,copy]) => <article key={n}><span>{n}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+        <p className={styles.methodNote}>Work in your approved environment, with synthetic or appropriately authorized data wherever possible. No need to transfer production customer data by default.</p>
       </section>
 
-      <section id="about" className="about-section shell section-rule">
-        <SectionIntro index="04" eyebrow="ABOUT ME" title="Engineering with perspective." />
-        <div className="about-content"><p className="about-lede">Curious by nature. Skeptical by discipline. Hands-on by choice.</p><div className="about-copy"><p>I&apos;m Gaddy, a software engineer and systems architect with over 25 years of experience. My strength is transforming complex, often ambiguous problems into structured, reliable systems.</p><p>I work across the entire product lifecycle — from challenging initial assumptions and defining architecture to implementation, evaluation, deployment, and continuous improvement.</p><p>I&apos;m particularly interested in problems where the solution isn&apos;t obvious, where AI alone isn&apos;t enough, and where engineering judgment makes the difference between a promising prototype and a dependable product.</p><p><a className="text-link" href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">View my GitHub <Arrow /></a></p></div></div>
+      <section className={styles.section} id="work">
+        <div className={styles.sectionHead}><div><p className={styles.eyebrow}>03 / SELECTED WORK</p><h2>Built, tested, iterated.</h2></div><p>Hands-on experience across AI products, event-driven systems, evaluation and operational reliability.</p></div>
+        <div className={styles.projectGrid}>{projects.map(project => <article key={project.name} className={styles.project}>
+          <div className={styles.projectImage}><Image src={project.image} alt={project.name + " illustrative product showcase"} fill sizes="(max-width: 700px) 100vw, 50vw" /></div>
+          <div className={styles.projectText}><span>{project.category}</span><h3>{project.name}</h3><p>{project.description}</p>{project.href.startsWith("/") ? <Link href={project.href}>{project.link} <Arrow /></Link> : <a href={project.href} target="_blank" rel="noopener noreferrer">{project.link} <Arrow /></a>}</div>
+        </article>)}</div>
+        <p className={styles.note}>Product showcase imagery is illustrative.</p>
       </section>
 
-      <section id="contact" className="contact-section shell"><div className="contact-label">05 <span>LET&apos;S BUILD SOMETHING</span></div><h2>Bring me the problem.<br /><em>We&apos;ll question the rest.</em></h2><p>If you&apos;re facing a complex technical challenge, building an AI product from scratch, or bringing an existing system into production, I&apos;d love to hear what you&apos;re working on.</p><div className="contact-cta"><ContactActions /></div><p className="cta-note">A short description of your challenge is enough to start.</p></section>
-      <footer className="site-footer shell"><span>gaddyh. © 2026</span><span>Based in Israel · Working worldwide</span><a href="#top">Back to top ↑</a></footer>
+      <section className={styles.about} id="about"><div><p className={styles.eyebrow}>04 / ABOUT ME</p><h2>Curious by nature.<br />Skeptical by discipline.</h2></div><div><p>I&apos;m Gaddy Henquin, an independent software engineer and systems architect with over 25 years of experience. I work across architecture, implementation, deployment, evaluation and continuous improvement.</p><p>I combine probabilistic AI with explicit contracts, deterministic execution and honest measurement. When something fails, I want to understand why — not just patch the symptom.</p><a href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">Explore my engineering on GitHub <Arrow /></a></div></section>
+
+      <section className={styles.contact} id="contact"><p className={styles.eyebrow}>05 / LET&apos;S TALK</p><h2>What are you<br /><em>trying to make work?</em></h2><p>Tell me what you&apos;ve built, what worries you, and what you want to improve. We&apos;ll decide whether a focused engagement makes sense.</p><ContactActions /><p className={styles.note}>A short description is enough to start.</p></section>
+      <footer className={styles.footer}><span>© 2026 Gaddy Henquin</span><span>Independent AI engineering · Israel / worldwide</span><a href="#top">Back to top ↑</a></footer>
     </main>
   );
 }
