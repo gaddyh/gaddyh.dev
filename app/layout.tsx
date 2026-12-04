@@ -8,13 +8,13 @@ const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL("https://gaddyh.dev"),
   title: {
-    default: "Gaddy Henquin — AI Systems Architect & Product Engineer",
+    default: "Gaddy Henquin — AI Reliability & Evaluation Engineer",
     template: "%s — Gaddy Henquin",
   },
-  description: "I question assumptions and build what holds up. AI systems architecture, rigorous evaluation, and hands-on product engineering.",
+  description: "Independent AI reliability audits, evaluation engineering, AI-built code reviews, and LLM cost optimization.",
   openGraph: {
-    title: "Gaddy Henquin — AI Systems Architect & Product Engineer",
-    description: "I question assumptions. I build what holds up.",
+    title: "Gaddy Henquin — AI Reliability & Evaluation Engineer",
+    description: "Your AI works. But can you trust it? Independent AI engineering by Gaddy Henquin.",
     url: "https://gaddyh.dev",
     siteName: "Gaddy Henquin",
     type: "website",
