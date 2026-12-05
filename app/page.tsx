@@ -8,10 +8,10 @@ const services = [
 ];
 
 const projects = [
+  { name: "Echo Guard", category: "EVALUATION ENGINEERING · PILOT", image: "/og-guard-v3.png", description: "A safety-classification pilot that uncovered measurable failures in risk detection, uncertainty and participant attribution. Golden datasets, independent judges and regression testing.", href: "/work/echo-guard", link: "Read case study" },
   { name: "TamiTor", category: "AGENT WORKFLOWS", image: "/tamitor-showcase.png", description: "Conversational scheduling with structured decisions, validation and real calendar actions.", href: "/work/tamitor", link: "Read case study" },
   { name: "Barcode Scanner", category: "BUSINESS AUTOMATION", image: "/barcode-scanner-showcase.png", description: "Turning images of boxes into structured barcode data for operational workflows.", href: "https://github.com/gaddyh/barcode-scanner", link: "Explore project" },
   { name: "Echo", category: "CONTEXTUAL AI", image: "/og-echo.png", description: "An event-driven messaging assistant with contextual interpretation, state and actionable follow-ups.", href: "https://github.com/gaddyh/echo-v2", link: "Explore project" },
-  { name: "Echo Guard", category: "EVALUATION ENGINEERING · PILOT", image: "/og-guard-v3.png", description: "A pilot exploring safety decisions under uncertainty, golden datasets, independent judges and feedback loops.", href: "https://i-me.onrender.com/guard-v2", link: "Explore pilot" },
 ];
 
 function message(topic: string) {
@@ -78,6 +78,7 @@ export default function Home() {
             <ul>{service.items.map(item => <li key={item}>{item}</li>)}</ul>
             <p className={"gh-outcome"}>{service.outcome}</p>
             <a href={message(service.name)} target="_blank" rel="noopener noreferrer" className={"gh-serviceLink"}>Discuss this service <Arrow /></a>
+            {service.id === "audit" && <Link className={"gh-serviceLink"} href="/work/echo-guard">See a real evaluation case study <Arrow /></Link>}
           </article>)}
         </div>
         <p className={"gh-note"}>Indicative starting prices; final scope and quote agreed before work begins. Larger implementations and ongoing support can be scoped separately.</p>
