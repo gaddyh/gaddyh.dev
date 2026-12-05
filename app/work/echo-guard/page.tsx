@@ -29,10 +29,10 @@ export default function EchoGuardCaseStudy() {
         <Link className="nav-contact" href="/#contact">Contact ↗</Link>
       </header>
       <section className="case-hero shell">
-        <span className="hero-kicker"><span className="kicker-line" /> EVALUATION ENGINEERING · PILOT</span>
+        <span className="hero-kicker"><span className="kicker-line" /> EVALUATION ENGINEERING · CASE STUDY</span>
         <h1>Echo Guard</h1>
         <p className="case-dek">What does it take to trust an AI safety decision?</p>
-        <div className="case-body"><p>I built a test suite for an AI safety classifier. In the December 4 benchmark it passed 91% of the security checks and 68% of the exposure checks, and even the AI judges grading its answers made mistakes.</p></div>
+        <div className="case-body"><p>I built an evaluation framework for an AI child-safety system and ran 556 test examples across five independent evaluation suites.</p><p>The security analyzer passed 91% of its checks, while the exposure analyzer passed only 68%. Even the AI judges grading the system made mistakes, including referencing evidence outside their input.</p><p>This development benchmark demonstrates how I uncover failures, distinguish model errors from evaluation problems, and build repeatable tests for future improvements.</p></div>
         <div className="case-meta"><span>Role<br/><strong>End-to-end evaluation engineering</strong></span><span>Focus<br/><strong>Safety · Uncertainty · Evidence</strong></span><span>Status<br/><strong>Concluded product pilot · Retrospective evaluation</strong></span></div>
         <div className="highlight-grid">{[["37", "Labeled conversations"], ["556", "Evaluation examples"], ["5", "Independent suites"], ["86", "Failed checks"]].map(([value,label]) => <article key={label}><span className="highlight-line"/><h3>{value}</h3><p>{label}</p></article>)}</div>
       </section>
