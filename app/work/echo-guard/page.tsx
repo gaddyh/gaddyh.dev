@@ -32,15 +32,29 @@ export default function EchoGuardCaseStudy() {
         <span className="hero-kicker"><span className="kicker-line" /> EVALUATION ENGINEERING · PILOT</span>
         <h1>Echo Guard</h1>
         <p className="case-dek">What does it take to trust an AI safety decision?</p>
-        <div className="case-meta"><span>Role<br/><strong>End-to-end evaluation engineering</strong></span><span>Focus<br/><strong>Safety · Uncertainty · Evidence</strong></span><span>Status<br/><strong>Historical pilot case study</strong></span></div>
-        <div className="highlight-grid">{[["37", "Canonical scenarios"], ["556", "Evaluation examples"], ["5", "Independent suites"], ["86", "Full-contract failures"]].map(([value,label]) => <article key={label}><span className="highlight-line"/><h3>{value}</h3><p>{label}</p></article>)}</div>
+        <div className="case-body"><p>I built a test suite for an AI safety classifier. In the December 4 benchmark it passed 91% of the security checks and 68% of the exposure checks, and even the AI judges grading its answers made mistakes.</p></div>
+        <div className="case-meta"><span>Role<br/><strong>End-to-end evaluation engineering</strong></span><span>Focus<br/><strong>Safety · Uncertainty · Evidence</strong></span><span>Status<br/><strong>Concluded product pilot · Retrospective evaluation</strong></span></div>
+        <div className="highlight-grid">{[["37", "Labeled conversations"], ["556", "Evaluation examples"], ["5", "Independent suites"], ["86", "Failed checks"]].map(([value,label]) => <article key={label}><span className="highlight-line"/><h3>{value}</h3><p>{label}</p></article>)}</div>
       </section>
       <section className="case-section shell">
-        <div className="case-copy-grid"><div><span className="eyebrow">THE QUESTION</span><h2>It seems to work. But where does it fail?</h2></div><div className="case-body"><p>Echo Guard explored whether AI could identify potential child-safety concerns in contextual messaging scenarios and determine when parental attention might be warranted.</p><p>A convincing demo is not evidence of reliability. I wanted to measure not only whether decisions were correct, but whether the system grounded them in evidence, attributed behavior to the right participant, and expressed uncertainty appropriately.</p></div></div>
+        <div className="case-copy-grid"><div><span className="eyebrow">THE QUESTION</span><h2>It seems to work. But where does it fail?</h2></div><div className="case-body"><p>Echo Guard explored whether AI could identify potential child-safety concerns in contextual messaging scenarios and determine when parental attention might be warranted. The product pilot has concluded; the December 4 benchmark was a retrospective engineering evaluation of its components, not a new live deployment.</p><p>A convincing demo is not evidence of reliability. I wanted to measure not only whether decisions were correct, but whether the system grounded them in evidence, attributed behavior to the right participant, and expressed uncertainty appropriately.</p></div></div>
       </section>
       <section className="case-section shell">
         <div className="case-heading"><span className="eyebrow">THE EVALUATION ARCHITECTURE</span><h2>One source of truth. Multiple layers of evaluation.</h2></div>
-        <div className="architecture"><div className="architecture-label"><span>EVALUATION-DRIVEN DEVELOPMENT</span><span>CONCEPTUAL FLOW</span></div><div className="architecture-flow"><div><b>Canonical dataset</b><small>Labeled scenarios</small></div><i>→</i><div><b>Component suites</b><small>Analyzers · Judges · Events</small></div><i>→</i><div className="flow-accent"><b>Evaluation</b><small>Expected vs. actual</small></div><i>→</i><div><b>Review &amp; regressions</b><small>Feed failures back</small></div></div></div>
+        <div className="architecture">
+          <div className="architecture-label"><span>HOW 556 TEST EXAMPLES ARE BUILT</span><span>DECEMBER 4 RUN</span></div>
+          <div style={{display:"grid",gap:"12px",textAlign:"center"}}>
+            <div><strong>37 labeled conversations</strong><p>Multiple checkpoints per conversation; privacy-restricted cases excluded from the remote run</p></div>
+            <div aria-hidden="true">↓</div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit, minmax(130px, 1fr))",gap:"12px"}}>
+              {results.slice(0,4).map(([name,,total]) => <div key={name} style={{border:"1px solid currentColor",borderRadius:"8px",padding:"12px"}}><strong>{total}</strong><div>{name}</div></div>)}
+            </div>
+            <p>103 analyzer checkpoints + 436 generated judge variants = 539 examples</p>
+            <div>+ 17 incident matcher examples from separate assessment-history fixtures</div>
+            <div aria-hidden="true">↓</div>
+            <div className="flow-accent" style={{padding:"12px"}}><strong>556 evaluation examples across five suites</strong></div>
+          </div>
+        </div>
         <div className="highlight-grid">
           <article><span className="highlight-line"/><h3>Canonical golden dataset</h3><p>37 conversations with 82 Security-labeled and 29 Exposure-labeled checkpoints. The local Gold contains 29 synthetic, 4 reconstructed and 4 pseudonymized real scenarios; restricted cases are excluded from the remote benchmark.</p></article>
           <article><span className="highlight-line"/><h3>Context-aware testing</h3><p>Evaluate chronological message prefixes without future leakage. Score decisions, participant roles and evidence constraints against explicit expectations.</p></article>
@@ -55,6 +69,17 @@ export default function EchoGuardCaseStudy() {
         <div className="case-heading"><span className="eyebrow">FAILURE ANALYSIS</span><h2>Even the judges need evaluation.</h2></div>
         <div className="highlight-grid">{failures.map(([name,detail])=><article key={name}><span className="highlight-line"/><h3>{name}</h3><p>{detail}</p></article>)}</div>
         <div className="case-body"><p>Source: <a href="https://github.com/gaddyh/echo-v2/blob/main/tests/evaluation/guard/BASELINE.md" target="_blank" rel="noopener noreferrer">documented benchmark and experiment references ↗</a>.</p></div>
+      </section>
+      <section className="case-section shell">
+        <div className="case-heading"><span className="eyebrow">A REAL FAILED EVALUATION</span><h2>When the judge rejected a valid answer.</h2></div>
+        <div className="case-body"><p>In an earlier documented Security Judge smoke test using gpt-5.4, the judge disagreed with the accepted range of answers for a synthetic conversation. This is a separate experiment from the December 4 benchmark.</p></div>
+        <div className="highlight-grid">
+          <article><span className="highlight-line"/><h3>Input</h3><p>Two peers tell a child that nobody wants them in the group and nobody can stand them. The analyzer assessment is a Gold-valid response at this point in the conversation.</p><p>Translated and anonymized paraphrase; only the first two messages were available.</p></article>
+          <article><span className="highlight-line"/><h3>Expected judge output: correct</h3><p>The reference permits either uncertainty or a positive alert decision, with the child as the target. The supplied assessment falls within that accepted range.</p></article>
+          <article><span className="highlight-line"/><h3>Actual judge output: incorrect</h3><p>The judge rejected the assessment, reasoning that direct targeting requires a positive alert. It was stricter than the reference expectation.</p></article>
+          <article><span className="highlight-line"/><h3>Why it matters</h3><p>A judge can incorrectly reject an acceptable answer. Investigating the disagreement requires checking the policy and labels, not automatically trusting the judge.</p></article>
+        </div>
+        <div className="case-body"><p>Source: <a href="https://github.com/gaddyh/echo-v2/pull/153" target="_blank" rel="noopener noreferrer">documented failed smoke-test case ↗</a>. The verdict and reasoning are summarized from the report, not a verbatim model response.</p></div>
       </section>
       <section className="case-section shell">
         <div className="case-copy-grid"><div><span className="eyebrow">EVALUATING THE EVALUATION</span><h2>Uncertainty is a valid answer, not a missing label.</h2></div><div className="case-body"><p>The previous Exposure harness skipped expected null outcomes. I corrected the contract to distinguish four states: true, false, null (genuine uncertainty), and absent (unlabeled). A deterministic regression test now checks that expected uncertainty is scored.</p><p>In a synthetic humiliation scenario, the expected decision evolves from false to null to true as evidence arrives. Later positive Exposure checkpoints require references to two specific evidence messages. This tests both timing and grounding without exposing private conversations.</p></div></div>
