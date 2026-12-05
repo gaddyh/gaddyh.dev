@@ -8,7 +8,7 @@ const services = [
 ];
 
 const projects = [
-  { name: "Echo Guard", category: "EVALUATION ENGINEERING · PILOT", image: "/og-guard-v3.png", description: "A safety-classification pilot that uncovered measurable failures in risk detection, uncertainty and participant attribution. Golden datasets, independent judges and regression testing.", href: "/work/echo-guard", link: "Read case study" },
+  { name: "Echo Guard", category: "EVALUATION ENGINEERING · PILOT", image: "/og-guard-v3.png", description: "37 canonical scenarios, 556 evaluation examples across five independent suites, and 86 full-contract failures identified. A case study in systematic AI evaluation and regression engineering.", href: "/work/echo-guard", link: "Read case study" },
   { name: "TamiTor", category: "AGENT WORKFLOWS", image: "/tamitor-showcase.png", description: "Conversational scheduling with structured decisions, validation and real calendar actions.", href: "/work/tamitor", link: "Read case study" },
   { name: "Barcode Scanner", category: "BUSINESS AUTOMATION", image: "/barcode-scanner-showcase.png", description: "Turning images of boxes into structured barcode data for operational workflows.", href: "https://github.com/gaddyh/barcode-scanner", link: "Explore project" },
   { name: "Echo", category: "CONTEXTUAL AI", image: "/og-echo.png", description: "An event-driven messaging assistant with contextual interpretation, state and actionable follow-ups.", href: "https://github.com/gaddyh/echo-v2", link: "Explore project" },
