@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 const services = [
-  { id: "audit", number: "01", name: "AI Reliability Audit", label: "FLAGSHIP SERVICE", price: "₪7,500", duration: "5–7 working days", description: "Find out where your AI breaks before your customers do.", items: ["Failure modes and edge-case analysis", "Starter evaluation suite with expected outcomes", "Prioritized findings and remediation roadmap"], outcome: "Know what works, what fails, and what to fix next." },
-  { id: "rescue", number: "02", name: "AI-built Code Review", label: "FOR FOUNDERS", price: "₪5,000", duration: "Scoped review", description: "Built something with AI? Get an independent engineering review before launch.", items: ["Architecture and critical workflow review", "Risk, maintainability and test gaps", "Practical launch-readiness checklist"], outcome: "A clear path from prototype to a more dependable product." },
-  { id: "cost", number: "03", name: "LLM Cost Optimization", label: "FOR LIVE PRODUCTS", price: "₪5,000", duration: "Scoped assessment", description: "Make every model call earn its place without blindly sacrificing quality.", items: ["Token usage and model selection analysis", "Caching and redundant-call opportunities", "Quality and cost comparison on agreed test cases"], outcome: "Evidence-based recommendations for lower inference costs." },
+  { id: "audit", number: "01", name: "AI Reliability Audit", label: "FLAGSHIP SERVICE", price: "$2,500", duration: "5–7 working days", description: "Find out where your AI breaks before your customers do.", items: ["Failure modes and edge-case analysis", "Starter evaluation suite with expected outcomes", "Prioritized findings and remediation roadmap"], outcome: "Know what works, what fails, and what to fix next." },
+  { id: "rescue", number: "02", name: "AI-built Code Review", label: "FOR FOUNDERS", price: "$1,500", duration: "Scoped review", description: "Built something with AI? Get an independent engineering review before launch.", items: ["Architecture and critical workflow review", "Risk, maintainability and test gaps", "Practical launch-readiness checklist"], outcome: "A clear path from prototype to a more dependable product." },
+  { id: "cost", number: "03", name: "LLM Cost Optimization", label: "FOR LIVE PRODUCTS", price: "$1,500", duration: "Scoped assessment", description: "Make every model call earn its place without blindly sacrificing quality.", items: ["Token usage and model selection analysis", "Caching and redundant-call opportunities", "Quality and cost comparison on agreed test cases"], outcome: "Evidence-based recommendations for lower inference costs." },
 ];
 
 const projects = [
@@ -81,7 +81,7 @@ export default function Home() {
             {service.id === "audit" && <Link className={"gh-serviceLink"} href="/work/echo-guard">See a real evaluation case study <Arrow /></Link>}
           </article>)}
         </div>
-        <p className={"gh-note"}>Indicative starting prices; final scope and quote agreed before work begins. Larger implementations and ongoing support can be scoped separately.</p>
+        <p className={"gh-note"}>Indicative starting prices in USD for local and international clients; final scope and quote agreed before work begins. Larger implementations and ongoing support can be scoped separately.</p>
       </section>
 
       <section className={"gh-method"} id="approach">
