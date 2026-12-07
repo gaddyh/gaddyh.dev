@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Echo Guard — AI Reliability Evaluation",
-  description: "A safety-classification pilot: measured failure modes, golden datasets, independent judges and regression testing.",
+  description: "How a real-world false negative exposed an evaluation blind spot and drove a specialized analyzer redesign.",
 };
 
 const results = [
@@ -32,12 +32,22 @@ export default function EchoGuardCaseStudy() {
         <span className="hero-kicker"><span className="kicker-line" /> EVALUATION ENGINEERING · CASE STUDY</span>
         <h1>Echo Guard</h1>
         <p className="case-dek">What does it take to trust an AI safety decision?</p>
-        <div className="case-body"><p>I built an evaluation framework for an AI child-safety system and ran 556 test examples across five independent evaluation suites.</p><p>The security analyzer passed 91% of its checks, while the exposure analyzer passed only 68%. Even the AI judges grading the system made mistakes, including referencing evidence outside their input.</p><p>This development benchmark demonstrates how I uncover failures, distinguish model errors from evaluation problems, and build repeatable tests for future improvements.</p></div>
+        <div className="case-body"><p>I built an evaluation framework for an AI child-safety system and ran 556 test examples across five independent evaluation suites.</p><p>A missed real-world group-chat incident exposed a blind spot: an earlier Exposure benchmark had passed 89%, but the expanded benchmark passed only 68%. Instead of treating the lower score as a failure to hide, I used it to guide a redesign. A dedicated multi-message analyzer subsequently reached 79% on the difficult cases in a separate targeted evaluation.</p><p>The December 4 benchmark also found that Security passed 91% of its checks and that even the AI judges made mistakes, including referencing evidence outside their input. The case study shows how measurement drives engineering decisions, not just reporting.</p></div>
         <div className="case-meta"><span>Role<br/><strong>End-to-end evaluation engineering</strong></span><span>Focus<br/><strong>Safety · Uncertainty · Evidence</strong></span><span>Status<br/><strong>Concluded product pilot · Retrospective evaluation</strong></span></div>
         <div className="highlight-grid">{[["37", "Labeled conversations"], ["556", "Evaluation examples"], ["5", "Independent suites"], ["86", "Failed checks"]].map(([value,label]) => <article key={label}><span className="highlight-line"/><h3>{value}</h3><p>{label}</p></article>)}</div>
       </section>
       <section className="case-section shell">
         <div className="case-copy-grid"><div><span className="eyebrow">THE QUESTION</span><h2>It seems to work. But where does it fail?</h2></div><div className="case-body"><p>Echo Guard explored whether AI could identify potential child-safety concerns in contextual messaging scenarios and determine when parental attention might be warranted. The product pilot has concluded; the December 4 benchmark was a retrospective engineering evaluation of its components, not a new live deployment.</p><p>A convincing demo is not evidence of reliability. I wanted to measure not only whether decisions were correct, but whether the system grounded them in evidence, attributed behavior to the right participant, and expressed uncertainty appropriately.</p></div></div>
+      </section>
+      <section className="case-section shell">
+        <div className="case-heading"><span className="eyebrow">EVALUATION-DRIVEN REDESIGN</span><h2>A real miss changed the architecture.</h2></div>
+        <div className="case-body"><p>During home testing, Echo Guard missed a significant peer-group interaction. I turned that false negative into complex group-chat evaluation cases, where the relevant behavior emerges across multiple messages rather than a single obvious statement. The expanded evaluation exposed a weakness that the earlier benchmark had not captured.</p></div>
+        <div className="highlight-grid">
+          <article><span className="highlight-line"/><h3>89%</h3><strong>Earlier Exposure benchmark</strong><p>Before adding the harder group-chat cases.</p></article>
+          <article><span className="highlight-line"/><h3>67.9%</h3><strong>Expanded Exposure benchmark</strong><p>19 of 28 full-contract checks passed on December 4. The dataset and scoring contract were more demanding.</p></article>
+          <article><span className="highlight-line"/><h3>79%</h3><strong>Dedicated multi-message analyzer</strong><p>Subsequent targeted evaluation on the difficult cases; remaining errors skewed toward false positives.</p></article>
+        </div>
+        <div className="case-body"><p>Prompt changes produced inconsistent results. Rather than continue adding instructions to a single prompt, I split out a dedicated analyzer for complex multi-message interactions, retaining the original analyzer for its existing scope. The original benchmark remained at 89%.</p><p><strong>The engineering lesson:</strong> evaluation revealed where a general-purpose analyzer was insufficient and informed a more specialized design. These percentages describe different evaluation scopes, not a controlled before-and-after comparison or a measured improvement in end-to-end production accuracy. The 89% and 79% figures are reported development results from the earlier and targeted evaluations; the December 4 run is documented separately below.</p></div>
       </section>
       <section className="case-section shell">
         <div className="case-heading"><span className="eyebrow">THE EVALUATION ARCHITECTURE</span><h2>One source of truth. Multiple layers of evaluation.</h2></div>
@@ -94,7 +104,7 @@ export default function EchoGuardCaseStudy() {
         </div>
       </section>
       <section className="case-section shell"><div className="case-copy-grid"><div><span className="eyebrow">THE LOOP</span><h2>Turn every understood failure into a repeatable test.</h2></div><div className="case-body"><p>Reproduce the failure, distinguish model errors from context or labeling problems, define the expected behavior, and add the case to the regression suite. Then rerun the relevant evaluations after changes.</p><p>The objective is to detect regressions rather than assume a prompt change has made the system better.</p></div></div></section>
-      <section className="case-section shell"><div className="case-copy-grid"><div><span className="eyebrow">LIMITS</span><h2>Evidence has boundaries.</h2></div><div className="case-body"><p>All 37 canonical conversations are development examples, not an independent holdout. The full benchmark ran once; the documented promotion policy recommends three repetitions for stability before approval. The results do not establish real-world child protection or generalization. Comparable before-and-after results and aggregate analyzer false-positive and false-negative counts are not reported here.</p><p>Private conversations are not reproduced in this case study.</p></div></div></section>
+      <section className="case-section shell"><div className="case-copy-grid"><div><span className="eyebrow">LIMITS</span><h2>Evidence has boundaries.</h2></div><div className="case-body"><p>All 37 canonical conversations are development examples, not an independent holdout. The full benchmark ran once; the documented promotion policy recommends three repetitions for stability before approval. The results do not establish real-world child protection or generalization. The earlier and targeted development results use different evaluation scopes. A controlled comparison on the same frozen dataset and aggregate analyzer false-positive and false-negative counts are not reported here.</p><p>Private conversations are not reproduced in this case study.</p></div></div></section>
       <section className="case-footer shell"><Link className="text-link" href="/#work">← Back to selected work</Link><h2>Want to find the gaps<br/><em>in your own AI system?</em></h2><p>An AI Reliability Audit applies this approach to your critical workflows in 5–7 working days.</p><Link className="contact-link" href="/#audit">Explore the AI Reliability Audit ↗</Link></section>
     </main>
   );
