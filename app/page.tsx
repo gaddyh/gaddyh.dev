@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { GuardAgreementMatrix } from "./components/guard-agreement-matrix";
 
 const services = [
-  { id: "audit", number: "01", name: "AI Reliability Audit", label: "FLAGSHIP SERVICE", price: "$2,500", duration: "5–7 working days", description: "Find out where your AI breaks before your customers do.", items: ["Failure modes and edge-case analysis", "Starter evaluation suite with expected outcomes", "Prioritized findings and remediation roadmap"], outcome: "Know what works, what fails, and what to fix next." },
+  { id: "audit", number: "01", name: "AI Reliability Audit", label: "FLAGSHIP SERVICE", price: "$2,500", duration: "5–7 working days", description: "Find out where your AI breaks before your customers do.", items: ["Failure modes and edge-case analysis", "Starter evaluation suite with explicit expected outputs", "Production review and regression roadmap"], outcome: "Know what works, what fails, and what to fix next." },
   { id: "rescue", number: "02", name: "AI-built Code Review", label: "FOR FOUNDERS", price: "$1,500", duration: "Scoped review", description: "Built something with AI? Get an independent engineering review before launch.", items: ["Architecture and critical workflow review", "Risk, maintainability and test gaps", "Practical launch-readiness checklist"], outcome: "A clear path from prototype to a more dependable product." },
   { id: "cost", number: "03", name: "LLM Cost Optimization", label: "FOR LIVE PRODUCTS", price: "$1,500", duration: "Scoped assessment", description: "Make every model call earn its place without blindly sacrificing quality.", items: ["Token usage and model selection analysis", "Caching and redundant-call opportunities", "Quality and cost comparison on agreed test cases"], outcome: "Evidence-based recommendations for lower inference costs." },
 ];
 
 const projects = [
-  { name: "Echo Guard", category: "EVALUATION ENGINEERING · CASE STUDY", image: "/og-guard-v3.png", description: "A real-world miss exposed a blind spot: 89% to 68% on an expanded benchmark. Failure analysis drove a dedicated analyzer reaching 79% on difficult cases. 556 evaluations across five suites.", href: "/work/echo-guard", link: "Read case study" },
+  { name: "Echo Guard", category: "EVALUATION ENGINEERING · CASE STUDY", image: "/og-guard-v3.png", description: "A production reliability case study: analyzer–judge disagreements reveal potential failures, blind review estimates quality, and human-approved examples grow the regression suite.", href: "/work/echo-guard", link: "Read case study" },
   { name: "TamiTor", category: "AGENT WORKFLOWS", image: "/tamitor-showcase.png", description: "Conversational scheduling with structured decisions, validation and real calendar actions.", href: "/work/tamitor", link: "Read case study" },
   { name: "Barcode Scanner", category: "BUSINESS AUTOMATION", image: "/barcode-scanner-showcase.png", description: "Turning images of boxes into structured barcode data for operational workflows.", href: "https://github.com/gaddyh/barcode-scanner", link: "Explore project" },
   { name: "Echo", category: "CONTEXTUAL AI", image: "/og-echo.png", description: "An event-driven messaging assistant with contextual interpretation, state and actionable follow-ups.", href: "https://github.com/gaddyh/echo-v2", link: "Explore project" },
@@ -27,13 +28,6 @@ function ContactActions() {
   </div>;
 }
 
-const exampleCases = [
-  ["Ambiguous intent", "Ask for clarification", "PASS"],
-  ["Missing context", "Return uncertainty", "PASS"],
-  ["Invalid tool input", "Reject the action", "FAIL"],
-  ["Retry after timeout", "Avoid duplicate action", "PASS"],
-];
-
 export default function Home() {
   return (
     <main className={"gh-home"} id="top">
@@ -46,22 +40,19 @@ export default function Home() {
 
       <section className={"gh-hero"} id="content">
         <div className={"gh-heroCopy"}>
-          <p className={"gh-eyebrow"}><span className={"gh-dot"} /> INDEPENDENT AI SYSTEMS ENGINEER</p>
+          <p className={"gh-eyebrow"}><span className={"gh-dot"} /> AI RELIABILITY &amp; EVALUATION ENGINEER</p>
           <h1>Your AI works.<br /><em>But can you trust it?</em></h1>
-          <p className={"gh-lead"}>I help startups and product teams find hidden failures, build meaningful evaluations, and make AI systems more reliable — before and after launch.</p>
+          <p className={"gh-lead"}>I build AI systems that discover hidden failures, measure their reliability, and improve through human-grounded feedback loops — before and after launch.</p>
           <ContactActions />
           <p className={"gh-note"}>Direct access to a senior engineer. Clear scope. Practical deliverables.</p>
         </div>
         <div className={"gh-heroVisual"}>
-          <div className={"gh-visualTop"}><span><i /> EVALUATION LAB</span><span>ILLUSTRATIVE</span></div>
+          <div className={"gh-visualTop"}><span><i /> ECHO GUARD</span><span>PRODUCTION SNAPSHOT</span></div>
           <div className={"gh-visualBody"}>
-            <p className={"gh-visualLabel"}>BEHAVIOR UNDER TEST</p>
-            <h2>Evidence, not assumptions.</h2>
-            <div className={"gh-metric"}><div><strong>3 / 4</strong><span>example cases passed</span></div><div className={"gh-meter"} aria-hidden="true"><i/><i/><i/><i/></div></div>
-            <div className={"gh-caseRows"}>
-              {exampleCases.map(([name, expected, result]) => <div key={name} className={"gh-caseRow"}><div><b>{name}</b><small>{expected}</small></div><span className={result === "FAIL" ? "gh-fail" : "gh-pass"}>{result === "FAIL" ? "×" : "✓"} {result}</span></div>)}
-            </div>
-            <p className={"gh-visualFoot"}>01 failure → reproduce → fix → regression test</p>
+            <h2>One disagreement worth investigating.</h2>
+            <GuardAgreementMatrix />
+            <p className={"gh-visualFoot"}>The judge suggests where to look. Human feedback establishes the reference label.</p>
+            <Link className="gh-visualLink" href="/work/echo-guard">How the feedback loop works <Arrow /></Link>
           </div>
         </div>
       </section>
@@ -86,13 +77,13 @@ export default function Home() {
 
       <section className={"gh-method"} id="approach">
         <p className={"gh-eyebrow"}>02 / HOW I WORK</p>
-        <h2>I question assumptions.<br /><em>I build what holds up.</em></h2>
-        <p>I&apos;m deliberately skeptical of first answers, including my own. My approach is evaluation-driven: define expected behavior, find counterexamples, measure the result, and verify the improvement.</p>
+        <h2>You label.<br /><em>The system learns.</em></h2>
+        <p>Evaluation-driven development starts with explicit expected behavior. I build the machinery to find counterexamples, collect independent human labels, promote understood failures into regression tests, and verify changes before release.</p>
         <div className={"gh-steps"}>{[
-          ["01", "Define", "Agree on the critical behavior and what success means."],
-          ["02", "Test", "Reproduce failures with authorized, representative test cases."],
-          ["03", "Prioritize", "Separate real risks from noise and identify the highest-value fixes."],
-          ["04", "Verify", "Compare results and leave a repeatable test process."],
+          ["01", "Define", "Version explicit expected outcomes in a canonical dataset."],
+          ["02", "Discover", "Use production disagreements to surface potential failures."],
+          ["03", "Label", "Separate investigations from blind, representative human review."],
+          ["04", "Verify", "Approve regression cases and rerun the full regression suite before prompt changes."],
         ].map(([n,title,copy]) => <article key={n}><span>{n}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
         <p className={"gh-methodNote"}>Work in your approved environment, with synthetic or appropriately authorized data wherever possible. No need to transfer production customer data by default.</p>
       </section>
@@ -106,10 +97,11 @@ export default function Home() {
         <p className={"gh-note"}>Product showcase imagery is illustrative.</p>
       </section>
 
-      <section className={"gh-about"} id="about"><div><p className={"gh-eyebrow"}>04 / ABOUT ME</p><h2>Curious by nature.<br />Skeptical by discipline.</h2></div><div><p>I&apos;m Gaddy Henquin, an independent software engineer and systems architect with over 25 years of experience. I work across architecture, implementation, deployment, evaluation and continuous improvement.</p><p>I combine probabilistic AI with explicit contracts, deterministic execution and honest measurement. When something fails, I want to understand why — not just patch the symptom.</p><a href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">Explore my engineering on GitHub <Arrow /></a></div></section>
+      <section className={"gh-about"} id="about"><div><p className={"gh-eyebrow"}>04 / ABOUT ME</p><h2>Curious by nature.<br />Skeptical by discipline.</h2></div><div><p>I&apos;m Gaddy Henquin, an independent software engineer and systems architect with over 25 years of experience. I work across architecture, implementation, deployment, evaluation and continuous improvement.</p><p>I combine probabilistic AI with explicit contracts, deterministic execution and honest measurement. As models get smarter, I look for ways to make the surrounding architecture simpler. The goal is a repeatable process for improvement, not just a better prompt.</p><a href="https://github.com/gaddyh" target="_blank" rel="noopener noreferrer">Explore my engineering on GitHub <Arrow /></a></div></section>
 
       <section className={"gh-contact"} id="contact"><p className={"gh-eyebrow"}>05 / LET&apos;S TALK</p><h2>What are you<br /><em>trying to make work?</em></h2><p>Tell me what you&apos;ve built, what worries you, and what you want to improve. We&apos;ll decide whether a focused engagement makes sense.</p><ContactActions /><p className={"gh-note"}>A short description is enough to start.</p></section>
       <footer className={"gh-footer"}><span>© 2026 Gaddy Henquin</span><span>Independent AI engineering · Israel / worldwide</span><a href="#top">Back to top ↑</a></footer>
     </main>
   );
 }
+
