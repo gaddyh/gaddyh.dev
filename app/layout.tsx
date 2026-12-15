@@ -11,10 +11,10 @@ export const metadata: Metadata = {
     default: "Gaddy Henquin — AI Reliability & Evaluation Engineer",
     template: "%s — Gaddy Henquin",
   },
-  description: "Independent AI reliability audits, evaluation engineering, AI-built code reviews, and LLM cost optimization.",
+  description: "Independent AI reliability and evaluation engineering: production failure discovery, human-grounded feedback, regression testing, and LLM cost optimization.",
   openGraph: {
     title: "Gaddy Henquin — AI Reliability & Evaluation Engineer",
-    description: "Your AI works. But can you trust it? Independent AI engineering by Gaddy Henquin.",
+    description: "Your AI works. But can you trust it? Evaluation-driven AI engineering and continuous feedback loops by Gaddy Henquin.",
     url: "https://gaddyh.dev",
     siteName: "Gaddy Henquin",
     type: "website",

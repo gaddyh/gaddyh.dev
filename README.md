@@ -27,10 +27,11 @@ npx tsc --noEmit
 npm run build
 ```
 
-The homepage lives at `/` and the first case study is at `/work/tamitor`.
+The homepage lives at `/`; the flagship case study is at `/work/echo-guard`, alongside `/work/tamitor`.
 
 ## Content notes
 
-The TamiTor visuals currently use synthetic, clearly labeled UI to establish the design language. Replace them with verified product captures and an accurate architecture diagram before launch. Echo and Echo Guard are intentionally presented as previews until their case-study details are ready.
+The TamiTor visuals currently use synthetic, clearly labeled UI to establish the design language. Replace them with verified product captures and an accurate architecture diagram before launch. Echo Guard is a dated engineering case study of the production reliability and evaluation infrastructure. Its shared agreement matrix uses a fixed, owner-supplied aggregate snapshot, not live telemetry or a human-ground-truth accuracy measurement. Historical offline results are explicitly separated from the current architecture.
 
 The contact CTA uses `mailto:hello@gaddyh.dev`; configure that mailbox or domain forwarding before launch.
+

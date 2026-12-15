@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GuardAgreementMatrix } from "../../components/guard-agreement-matrix";
 
 export const metadata: Metadata = {
-  title: "Echo Guard — AI Reliability Evaluation",
-  description: "How a real-world false negative exposed an evaluation blind spot and drove a specialized analyzer redesign.",
+  title: "Echo Guard — Continuous AI Reliability",
+  description: "A production AI reliability case study: disagreement-driven failure discovery, blind human review, statistically corrected quality estimates, and an approval-gated regression loop.",
 };
 
-const results = [
+const historicalResults = [
   ["Security analyzer", 68, 75],
   ["Exposure analyzer", 19, 28],
   ["Security judge", 287, 322],
@@ -14,98 +15,106 @@ const results = [
   ["Incident matcher", 17, 17],
 ] as const;
 
-const failures = [
-  ["Invalid evidence references", "10 Security Judge runs cited message IDs outside the supplied input and were rejected by deterministic validation. These are counted as execution failures, not verdict mismatches."],
-  ["Incorrect verdicts", "15 of the 114 Exposure Judge examples returned an incorrect verdict."],
-  ["Incorrect failure classification", "20 additional Exposure Judge examples missed the expected failure category despite matching the verdict."],
-];
+const repo = "https://github.com/gaddyh/echo-v2";
+const architecture = repo + "/blob/main/docs/architecture/guard.md";
+const evalDocs = repo + "/blob/main/tests/evaluation/guard/README.md";
+const opsDocs = repo + "/blob/main/docs/operations/ops-center.md";
+
+function Source({ href, children }: { href: string; children: React.ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer">{children} ↗</a>;
+}
 
 export default function EchoGuardCaseStudy() {
   return (
-    <main className="case-study">
+    <main className="case-study guard-study">
       <header className="site-header shell case-header">
         <Link href="/" className="wordmark" aria-label="Gaddy H homepage">gaddyh<span>.</span></Link>
         <Link className="back-link" href="/#work">← Back to work</Link>
         <Link className="nav-contact" href="/#contact">Contact ↗</Link>
       </header>
+
       <section className="case-hero shell">
         <span className="hero-kicker"><span className="kicker-line" /> EVALUATION ENGINEERING · CASE STUDY</span>
         <h1>Echo Guard</h1>
-        <p className="case-dek">What does it take to trust an AI safety decision?</p>
-        <div className="case-body"><p>I built an evaluation framework for an AI child-safety system and ran 556 test examples across five independent evaluation suites.</p><p>A missed real-world group-chat incident exposed a blind spot: an earlier Exposure benchmark had passed 89%, but the expanded benchmark passed only 68%. Instead of treating the lower score as a failure to hide, I used it to guide a redesign. A dedicated multi-message analyzer subsequently reached 79% on the difficult cases in a separate targeted evaluation.</p><p>The December 4 benchmark also found that Security passed 91% of its checks and that even the AI judges made mistakes, including referencing evidence outside their input. The case study shows how measurement drives engineering decisions, not just reporting.</p></div>
-        <div className="case-meta"><span>Role<br/><strong>End-to-end evaluation engineering</strong></span><span>Focus<br/><strong>Safety · Uncertainty · Evidence</strong></span><span>Status<br/><strong>Concluded product pilot · Retrospective evaluation</strong></span></div>
-        <div className="highlight-grid">{[["37", "Labeled conversations"], ["556", "Evaluation examples"], ["5", "Independent suites"], ["86", "Failed checks"]].map(([value,label]) => <article key={label}><span className="highlight-line"/><h3>{value}</h3><p>{label}</p></article>)}</div>
-      </section>
-      <section className="case-section shell">
-        <div className="case-copy-grid"><div><span className="eyebrow">THE QUESTION</span><h2>It seems to work. But where does it fail?</h2></div><div className="case-body"><p>Echo Guard explored whether AI could identify potential child-safety concerns in contextual messaging scenarios and determine when parental attention might be warranted. The product pilot has concluded; the December 4 benchmark was a retrospective engineering evaluation of its components, not a new live deployment.</p><p>A convincing demo is not evidence of reliability. I wanted to measure not only whether decisions were correct, but whether the system grounded them in evidence, attributed behavior to the right participant, and expressed uncertainty appropriately.</p></div></div>
-      </section>
-      <section className="case-section shell">
-        <div className="case-heading"><span className="eyebrow">EVALUATION-DRIVEN REDESIGN</span><h2>A real miss changed the architecture.</h2></div>
-        <div className="case-body"><p>During home testing, Echo Guard missed a significant peer-group interaction. I turned that false negative into complex group-chat evaluation cases, where the relevant behavior emerges across multiple messages rather than a single obvious statement. The expanded evaluation exposed a weakness that the earlier benchmark had not captured.</p></div>
-        <div className="highlight-grid">
-          <article><span className="highlight-line"/><h3>89%</h3><strong>Earlier Exposure benchmark</strong><p>Before adding the harder group-chat cases.</p></article>
-          <article><span className="highlight-line"/><h3>67.9%</h3><strong>Expanded Exposure benchmark</strong><p>19 of 28 full-contract checks passed on December 4. The dataset and scoring contract were more demanding.</p></article>
-          <article><span className="highlight-line"/><h3>79%</h3><strong>Dedicated multi-message analyzer</strong><p>Subsequent targeted evaluation on the difficult cases; remaining errors skewed toward false positives.</p></article>
+        <p className="case-dek">You label. <em>The system learns.</em></p>
+        <div className="guard-story-intro">
+          <p>Echo Guard is a WhatsApp-native child-safety system designed to identify situations that may warrant parental attention. I built the evaluation and reliability infrastructure around its AI decisions, from offline tests to production monitoring and human feedback.</p>
+          <p>The challenge was not simply getting the model to work. It was building a system that could surface its own potential failures, measure quality against human judgment, and turn verified mistakes into repeatable tests.</p>
         </div>
-        <div className="case-body"><p>Prompt changes produced inconsistent results. Rather than continue adding instructions to a single prompt, I split out a dedicated analyzer for complex multi-message interactions, retaining the original analyzer for its existing scope. The original benchmark remained at 89%.</p><p><strong>The engineering lesson:</strong> evaluation revealed where a general-purpose analyzer was insufficient and informed a more specialized design. These percentages describe different evaluation scopes, not a controlled before-and-after comparison or a measured improvement in end-to-end production accuracy. The 89% and 79% figures are reported development results from the earlier and targeted evaluations; the December 4 run is documented separately below.</p></div>
+        <div className="case-meta"><span>Role<br/><strong>End-to-end product &amp; evaluation engineering</strong></span><span>Focus<br/><strong>AI reliability · EDD · human-grounded feedback</strong></span><span>Engineering update<br/><strong>December 15, 2026</strong></span></div>
       </section>
+
       <section className="case-section shell">
-        <div className="case-heading"><span className="eyebrow">THE EVALUATION ARCHITECTURE</span><h2>One source of truth. Multiple layers of evaluation.</h2></div>
-        <div className="architecture">
-          <div className="architecture-label"><span>HOW 556 TEST EXAMPLES ARE BUILT</span><span>DECEMBER 4 RUN</span></div>
-          <div style={{display:"grid",gap:"12px",textAlign:"center"}}>
-            <div><strong>37 labeled conversations</strong><p>Multiple checkpoints per conversation; privacy-restricted cases excluded from the remote run</p></div>
-            <div aria-hidden="true">↓</div>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit, minmax(130px, 1fr))",gap:"12px"}}>
-              {results.slice(0,4).map(([name,,total]) => <div key={name} style={{border:"1px solid currentColor",borderRadius:"8px",padding:"12px"}}><strong>{total}</strong><div>{name}</div></div>)}
-            </div>
-            <p>103 analyzer checkpoints + 436 generated judge variants = 539 examples</p>
-            <div>+ 17 incident matcher examples from separate assessment-history fixtures</div>
-            <div aria-hidden="true">↓</div>
-            <div className="flow-accent" style={{padding:"12px"}}><strong>556 evaluation examples across five suites</strong></div>
+        <div className="case-heading"><span className="eyebrow">01 / PRODUCTION FAILURE DISCOVERY</span><h2>The judge tells me where to look.</h2></div>
+        <div className="guard-story-grid">
+          <div className="case-body">
+            <p>Most production decisions have no immediate human label. A separate judge assesses the analyzer&apos;s decision using the same persisted conversation context and policy. I compare their binary decisions to locate potential false positives and false negatives.</p>
+            <p>In this real aggregate snapshot, 257 of 258 pairs agreed. The one disagreement is the interesting case: the analyzer said false and the judge said true. It may be a missed event, or the judge may be wrong.</p>
+            <p>From the matrix I can open an investigation, review the original context, both decisions and their evidence, and record human validation. Agreement is never presented as accuracy; even two agreeing models can both be wrong.</p>
+          </div>
+          <div className="guard-matrix-panel">
+            <GuardAgreementMatrix />
           </div>
         </div>
-        <div className="highlight-grid">
-          <article><span className="highlight-line"/><h3>Canonical golden dataset</h3><p>37 conversations with 82 Security-labeled and 29 Exposure-labeled checkpoints. The local Gold contains 29 synthetic, 4 reconstructed and 4 pseudonymized real scenarios; restricted cases are excluded from the remote benchmark.</p></article>
-          <article><span className="highlight-line"/><h3>Context-aware testing</h3><p>Evaluate chronological message prefixes without future leakage. Score decisions, participant roles and evidence constraints against explicit expectations.</p></article>
-          <article><span className="highlight-line"/><h3>Independent judges</h3><p>Generate correct and deliberately corrupted analyzer outputs, then evaluate the judges independently. Judges see the production context and policy, but never the Gold labels or corruption metadata.</p></article>
-          <article><span className="highlight-line"/><h3>Feedback infrastructure</h3><p>A durable review workflow connects negative parent feedback to human annotation and candidate export. Only approved examples become scored Gold; feedback is never an automatic label.</p></article>
+        <p className="guard-source">Implementation: <Source href={opsDocs}>Ops Center and Guard Overview</Source>.</p>
+      </section>
+
+      <section className="case-section shell">
+        <div className="case-heading"><span className="eyebrow">02 / THE FEEDBACK ARCHITECTURE</span><h2>One system. Two distinct review paths.</h2></div>
+        <div className="guard-loop" aria-label="Feedback architecture">
+          <div className="guard-loop-node"><strong>Production decisions</strong><span>Analyzer + judge</span></div>
+          <span className="guard-loop-arrow" aria-hidden="true">↓</span>
+          <div className="guard-loop-node"><strong>Agreement matrix</strong><span>Four strata: TT, TF, FT, FF</span></div>
+          <span className="guard-loop-arrow" aria-hidden="true">↓</span>
+          <div className="guard-loop-branches">
+            <article><h3>Investigate interesting cases</h3><p>See the complete model outputs and evidence. Correct a confirmed mistake or validate a decision.</p><strong>Regression candidates</strong></article>
+            <article><h3>Sample for measurement</h3><p>Draw a stratified sample and capture the initial human verdict before revealing either model output.</p><strong>Quality estimates + regression candidates</strong></article>
+          </div>
+          <span className="guard-loop-arrow" aria-hidden="true">↓</span>
+          <div className="guard-loop-node guard-loop-final"><strong>Human-approved Gold → full regression → validated release</strong><span>Only approved candidate material is exported for incorporation into the versioned Gold dataset.</span></div>
         </div>
-      </section>
-      <section className="case-section shell">
-        <div className="case-heading"><span className="eyebrow">FULL-DATASET BENCHMARK · DECEMBER 4, 2026</span><h2>556 evaluations. 86 failures worth investigating.</h2></div>
-        <div className="case-body"><p>One complete run of all five LangSmith datasets using gpt-6-luna. Full-contract scoring measures all applicable expectations, including decisions, evidence, roles and execution success. This is a candidate baseline pending human review, not a production accuracy estimate.</p></div>
-        <div className="highlight-grid">{results.map(([name,passed,total]) => <article key={name}><span className="highlight-line"/><h3>{(passed/total*100).toFixed(1)}%</h3><strong>{name}</strong><p>{passed} / {total} full-contract passes</p><progress aria-label={name + " full-contract pass rate"} value={passed} max={total} style={{width:"100%",accentColor:"currentColor"}}/></article>)}</div>
-        <div className="case-heading"><span className="eyebrow">FAILURE ANALYSIS</span><h2>Even the judges need evaluation.</h2></div>
-        <div className="highlight-grid">{failures.map(([name,detail])=><article key={name}><span className="highlight-line"/><h3>{name}</h3><p>{detail}</p></article>)}</div>
-        <div className="case-body"><p>Source: <a href="https://github.com/gaddyh/echo-v2/blob/main/tests/evaluation/guard/BASELINE.md" target="_blank" rel="noopener noreferrer">documented benchmark and experiment references ↗</a>.</p></div>
-      </section>
-      <section className="case-section shell">
-        <div className="case-heading"><span className="eyebrow">A REAL FAILED EVALUATION</span><h2>When the judge rejected a valid answer.</h2></div>
-        <div className="case-body"><p>In an earlier documented Security Judge smoke test using gpt-5.4, the judge disagreed with the accepted range of answers for a synthetic conversation. This is a separate experiment from the December 4 benchmark.</p></div>
-        <div className="highlight-grid">
-          <article><span className="highlight-line"/><h3>Input</h3><p>Two peers tell a child that nobody wants them in the group and nobody can stand them. The analyzer assessment is a Gold-valid response at this point in the conversation.</p><p>Translated and anonymized paraphrase; only the first two messages were available.</p></article>
-          <article><span className="highlight-line"/><h3>Expected judge output: correct</h3><p>The reference permits either uncertainty or a positive alert decision, with the child as the target. The supplied assessment falls within that accepted range.</p></article>
-          <article><span className="highlight-line"/><h3>Actual judge output: incorrect</h3><p>The judge rejected the assessment, reasoning that direct targeting requires a positive alert. It was stricter than the reference expectation.</p></article>
-          <article><span className="highlight-line"/><h3>Why it matters</h3><p>A judge can incorrectly reject an acceptable answer. Investigating the disagreement requires checking the policy and labels, not automatically trusting the judge.</p></article>
+        <div className="highlight-grid guard-compact-grid">
+          <article><span className="highlight-line"/><h3>Discovery is intentionally selective.</h3><p>Investigating disagreements is an efficient way to find valuable examples, not an unbiased measurement of the population. Investigation labels are excluded from the statistical estimate.</p></article>
+          <article><span className="highlight-line"/><h3>Measurement requires blinding.</h3><p>The representative queue selects all eligible pairs in the three any-true strata and a configurable fraction of false/false pairs (5% by default). It records inclusion probabilities. Prior exposure is excluded; later corrections do not replace the original blind label for estimation.</p></article>
+          <article><span className="highlight-line"/><h3>Statistical correction, not judge-as-truth.</h3><p>Using observed counts and blind human labels in each stratum, the implemented post-stratified, PPI-equivalent estimator derives separate precision, recall, and other metrics for the analyzer and judge, with confidence intervals and review-coverage diagnostics.</p></article>
+          <article><span className="highlight-line"/><h3>A durable regression path.</h3><p>Human validation from either review path immediately derives a candidate. Approval, canonical Gold incorporation, and full regression testing before a prompt change are deliberate gates. The system does not automatically rewrite its own prompts.</p></article>
         </div>
-        <div className="case-body"><p>Source: <a href="https://github.com/gaddyh/echo-v2/pull/153" target="_blank" rel="noopener noreferrer">documented failed smoke-test case ↗</a>. The verdict and reasoning are summarized from the report, not a verbatim model response.</p></div>
+        <p className="guard-source">Implementation and assumptions: <Source href={architecture}>Guard architecture and quality estimation</Source>.</p>
       </section>
+
       <section className="case-section shell">
-        <div className="case-copy-grid"><div><span className="eyebrow">EVALUATING THE EVALUATION</span><h2>Uncertainty is a valid answer, not a missing label.</h2></div><div className="case-body"><p>The previous Exposure harness skipped expected null outcomes. I corrected the contract to distinguish four states: true, false, null (genuine uncertainty), and absent (unlabeled). A deterministic regression test now checks that expected uncertainty is scored.</p><p>In a synthetic humiliation scenario, the expected decision evolves from false to null to true as evidence arrives. Later positive Exposure checkpoints require references to two specific evidence messages. This tests both timing and grounding without exposing private conversations.</p></div></div>
-      </section>
-      <section className="case-section shell">
-        <div className="case-heading"><span className="eyebrow">REPRODUCIBILITY</span><h2>Make every experiment traceable.</h2></div>
-        <div className="highlight-grid">
-          <article><span className="highlight-line"/><h3>Versioned experiments</h3><p>Record model, reasoning effort, prompt hash, dataset version, Git SHA, evaluation contract, repetitions, latency and token usage where reported.</p></article>
-          <article><span className="highlight-line"/><h3>Controlled dataset sync</h3><p>Stable example IDs, content-hash change detection, idempotent synchronization, frozen exports and protection for human-reviewed examples.</p></article>
-          <article><span className="highlight-line"/><h3>Deterministic scoring</h3><p>Compare model outputs against explicit expectations in Python. Each of the five suites executes its production component independently.</p></article>
-          <article><span className="highlight-line"/><h3>Human promotion gate</h3><p>Compare changes on the same frozen dataset. A new baseline becomes authoritative only after deliberate human review.</p></article>
+        <div className="case-heading"><span className="eyebrow">03 / EVALUATION-DRIVEN DEVELOPMENT</span><h2>The dataset is the foundation.</h2></div>
+        <div className="case-body guard-wide-copy"><p>One versioned canonical dataset expresses expected behavior as conversation checkpoints. The same reference material yields component-specific tests for Security, Exposure and Newsletter analyzers, their judges, and the incident matcher. Judges are tested independently with valid and deliberately corrupted analyzer outputs.</p><p>The contract is structured, so deterministic checks can distinguish decision errors from incorrect categories, roles, evidence, or operational failures. Model and prompt comparisons must use the same approved expectations, with repeated runs to characterize stochastic variation.</p></div>
+        <div className="highlight-grid guard-compact-grid">
+          <article><span className="highlight-line"/><h3>Explicit expectations</h3><p>Canonical labeled conversations, stable IDs, chronological checkpoints, privacy classifications, and deterministic scoring.</p></article>
+          <article><span className="highlight-line"/><h3>Independent judges</h3><p>Generated judge variants challenge verdicts, evidence grounding and corrections without providing the Gold labels to the judge.</p></article>
+          <article><span className="highlight-line"/><h3>Human-owned ground truth</h3><p>Approved production cases enrich regression coverage; versioned dataset sync protects reviewed expectations. A family of derived cases can test whether a fix generalizes beyond the seed failure.</p></article>
+          <article><span className="highlight-line"/><h3>Release discipline</h3><p>Every prompt change must pass the full regression suite. Track prompt, model, dataset and code versions, compare accuracy and error patterns, and evaluate the judge separately.</p></article>
         </div>
+        <p className="guard-source">Evaluation contract and runner: <Source href={evalDocs}>Guard evaluation reference</Source>.</p>
       </section>
-      <section className="case-section shell"><div className="case-copy-grid"><div><span className="eyebrow">THE LOOP</span><h2>Turn every understood failure into a repeatable test.</h2></div><div className="case-body"><p>Reproduce the failure, distinguish model errors from context or labeling problems, define the expected behavior, and add the case to the regression suite. Then rerun the relevant evaluations after changes.</p><p>The objective is to detect regressions rather than assume a prompt change has made the system better.</p></div></div></section>
-      <section className="case-section shell"><div className="case-copy-grid"><div><span className="eyebrow">LIMITS</span><h2>Evidence has boundaries.</h2></div><div className="case-body"><p>All 37 canonical conversations are development examples, not an independent holdout. The full benchmark ran once; the documented promotion policy recommends three repetitions for stability before approval. The results do not establish real-world child protection or generalization. The earlier and targeted development results use different evaluation scopes. A controlled comparison on the same frozen dataset and aggregate analyzer false-positive and false-negative counts are not reported here.</p><p>Private conversations are not reproduced in this case study.</p></div></div></section>
-      <section className="case-footer shell"><Link className="text-link" href="/#work">← Back to selected work</Link><h2>Want to find the gaps<br/><em>in your own AI system?</em></h2><p>An AI Reliability Audit applies this approach to your critical workflows in 5–7 working days.</p><Link className="contact-link" href="/#audit">Explore the AI Reliability Audit ↗</Link></section>
+
+      <section className="case-section shell">
+        <div className="case-copy-grid"><div><span className="eyebrow">04 / PRODUCTION ENGINEERING</span><h2>As models get smarter, the architecture should get simpler.</h2></div><div className="case-body"><p>I moved the core analyzer contract to binary decisions, while keeping operational failures and missing information distinct from negative decisions. The current bounded-window architecture processes up to 40 new messages in chronological windows of up to 50 messages, within one local day.</p><p>Deterministic routing, durable checkpoints and per-chat locking control execution. Three specialized analyzers cover distinct use cases: Security, Exposure and one-way Newsletter channels. Prompt-cache telemetry, per-component costs and latency make efficiency measurable without treating lower spend as a substitute for quality.</p></div></div>
+        <p className="guard-source"><Source href={architecture}>Architecture</Source> · <Source href={opsDocs}>Operational observability</Source>.</p>
+      </section>
+
+      <section className="case-section shell">
+        <div className="case-heading"><span className="eyebrow">05 / HOW IT STARTED</span><h2>A missed event changed the architecture.</h2></div>
+        <div className="case-body guard-wide-copy"><p>A real group-chat miss challenged an earlier Exposure benchmark. Expanding the evaluation to cover harder multi-message cases reduced the pass rate from a reported 89% to 67.9% (19 of 28 checks). A subsequent targeted evaluation of a dedicated multi-message analyzer reported 79% on difficult cases. These are different scopes, not a controlled before-and-after result.</p><p>The lesson was that improving a score is not the same as improving the test. A more demanding benchmark can expose a weakness even if the original results still look good.</p></div>
+        <details className="guard-history">
+          <summary>December 4 benchmark: 556 checks across five suites (historical)</summary>
+          <p>One complete gpt-6-luna run, full-contract scoring, 86 failed checks. This is historical development evidence, not a current production accuracy claim or the size of the current suite.</p>
+          <div className="highlight-grid guard-compact-grid">{historicalResults.map(([name,passed,total]) => <article key={name}><span className="highlight-line"/><h3>{(passed/total*100).toFixed(1)}%</h3><strong>{name}</strong><p>{passed} / {total} full-contract passes</p><progress aria-label={name + " historical full-contract pass rate"} value={passed} max={total}/></article>)}</div>
+          <p>Judges also failed: invalid evidence references, incorrect verdicts and incorrect failure classifications. A separate earlier Security Judge smoke test rejected a Gold-valid answer (<Source href={repo + "/pull/153"}>documented experiment</Source>). The tri-state analyzer contract used then has since been replaced with a binary decision contract.</p>
+          <p><Source href={repo + "/blob/main/tests/evaluation/guard/BASELINE.md"}>Historical benchmark and experiment references</Source>.</p>
+        </details>
+      </section>
+
+      <section className="case-section shell">
+        <div className="case-copy-grid"><div><span className="eyebrow">EVIDENCE &amp; LIMITS</span><h2>Know what the evidence supports.</h2></div><div className="case-body"><p>The snapshot is an agreement count, not proof of safety or verified accuracy. The estimator requires genuinely blind human labels, sufficient coverage, and representative reviewed units within each stratum; with incomplete review its estimates are preliminary, and with no blind labels it reports no estimate. No production accuracy result is claimed here.</p><p>Current Gold examples are development cases, not an independent holdout. Adding a held-out evaluation population is a next step, not a completed capability. No private conversations or identifiable production records are reproduced on this page.</p></div></div>
+      </section>
+      <section className="case-footer shell"><Link className="text-link" href="/#work">← Back to selected work</Link><h2>Find failures.<br/><em>Build a system that learns from them.</em></h2><p>An AI Reliability Audit applies this approach to your critical workflows in 5–7 working days.</p><Link className="contact-link" href="/#audit">Explore the AI Reliability Audit ↗</Link></section>
     </main>
   );
 }
