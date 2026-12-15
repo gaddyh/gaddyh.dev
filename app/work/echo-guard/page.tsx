@@ -3,7 +3,7 @@ import Link from "next/link";
 import { GuardAgreementMatrix } from "../../components/guard-agreement-matrix";
 
 export const metadata: Metadata = {
-  title: "Echo Guard — Continuous AI Reliability",
+  title: "Echo Guard — Continuous Reliability in Practice",
   description: "A production AI reliability case study: disagreement-driven failure discovery, blind human review, statistically corrected quality estimates, and an approval-gated regression loop.",
 };
 
@@ -34,14 +34,14 @@ export default function EchoGuardCaseStudy() {
       </header>
 
       <section className="case-hero shell">
-        <span className="hero-kicker"><span className="kicker-line" /> EVALUATION ENGINEERING · CASE STUDY</span>
+        <span className="hero-kicker"><span className="kicker-line" /> CONTINUOUS RELIABILITY · CASE STUDY</span>
         <h1>Echo Guard</h1>
         <p className="case-dek">You label. <em>The system learns.</em></p>
         <div className="guard-story-intro">
           <p>Echo Guard is a WhatsApp-native child-safety system designed to identify situations that may warrant parental attention. I built the evaluation and reliability infrastructure around its AI decisions, from offline tests to production monitoring and human feedback.</p>
-          <p>The challenge was not simply getting the model to work. It was building a system that could surface its own potential failures, measure quality against human judgment, and turn verified mistakes into repeatable tests.</p>
+          <p>The challenge was not simply getting the model to work. It was building a system that could continuously surface potential failures, measure quality against human judgment, and turn verified mistakes into repeatable tests. This is my approach to Continuous Reliability (CR): extend evaluation-driven development into the lifetime of a production AI system.</p>
         </div>
-        <div className="case-meta"><span>Role<br/><strong>End-to-end product &amp; evaluation engineering</strong></span><span>Focus<br/><strong>AI reliability · EDD · human-grounded feedback</strong></span><span>Engineering update<br/><strong>December 15, 2026</strong></span></div>
+        <div className="case-meta"><span>Role<br/><strong>End-to-end product &amp; evaluation engineering</strong></span><span>Focus<br/><strong>AI reliability · EDD · CR</strong></span><span>Engineering update<br/><strong>December 15, 2026</strong></span></div>
       </section>
 
       <section className="case-section shell">
@@ -114,7 +114,7 @@ export default function EchoGuardCaseStudy() {
       <section className="case-section shell">
         <div className="case-copy-grid"><div><span className="eyebrow">EVIDENCE &amp; LIMITS</span><h2>Know what the evidence supports.</h2></div><div className="case-body"><p>The snapshot is an agreement count, not proof of safety or verified accuracy. The estimator requires genuinely blind human labels, sufficient coverage, and representative reviewed units within each stratum; with incomplete review its estimates are preliminary, and with no blind labels it reports no estimate. No production accuracy result is claimed here.</p><p>Current Gold examples are development cases, not an independent holdout. Adding a held-out evaluation population is a next step, not a completed capability. No private conversations or identifiable production records are reproduced on this page.</p></div></div>
       </section>
-      <section className="case-footer shell"><Link className="text-link" href="/#work">← Back to selected work</Link><h2>Find failures.<br/><em>Build a system that learns from them.</em></h2><p>An AI Reliability Audit applies this approach to your critical workflows in 5–7 working days.</p><Link className="contact-link" href="/#audit">Explore the AI Reliability Audit ↗</Link></section>
+      <section className="case-footer shell"><Link className="text-link" href="/#work">← Back to selected work</Link><h2>Mind the drift.<br/><em>Build a system that learns.</em></h2><p>An AI Reliability Audit applies this approach to your critical workflows in 5–7 working days.</p><Link className="contact-link" href="/#audit">Explore the AI Reliability Audit ↗</Link></section>
     </main>
   );
 }

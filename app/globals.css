@@ -413,3 +413,27 @@ h1 em, h2 em { color: var(--terracotta); font-style: normal; }
   .guard-matrix td { font-size: clamp(26px, 8vw, 42px); }
   .guard-matrix th { font-size: 11px; }
 }
+
+/* Continuous Reliability — from release validation to ongoing evidence. */
+.gh-hero h1 { font-size: clamp(42px, 5.1vw, 76px); }
+.gh-visualSlogan { color: #e0f6e6; font-size: 17px; font-weight: 700; margin-top: 14px; letter-spacing: -.015em; }
+.gh-crGrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.gh-crCard { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: white; padding: clamp(18px, 3vw, 30px); }
+.gh-crCard > strong { display: block; font-size: clamp(40px, 4.8vw, 64px); line-height: 1; letter-spacing: -.07em; color: var(--muted); }
+.gh-crCard h3 { font-size: 22px; line-height: 1.2; margin: 14px 0 10px; }
+.gh-crCard p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.gh-crFocus { background: #e6f1e8; border-color: #47816b; }
+.gh-crFocus > strong { color: var(--green); }
+.gh-crDefinition { max-width: 800px; color: var(--muted); font-size: 15px; line-height: 1.7; margin-top: 24px; }
+.gh-crLoop { list-style: none; padding: 0; margin: 34px 0 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.gh-crLoop li { position: relative; border-top: 2px solid #a8ddb6; padding-top: 17px; min-width: 0; }
+.gh-crLoop h3 { color: #f3f8f2; font-size: 25px; margin-bottom: 12px; line-height: 1.1; }
+.gh-crLoop p { color: #c5d4ca; font-size: 14px; line-height: 1.6; }
+.gh-methodLink { display: inline-block; margin-top: 24px; color: #a8ddb6; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; font-weight: 700; }
+.gh-methodLink:hover { color: #fff; }
+@media (max-width: 900px) { .gh-crLoop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+@media (max-width: 600px) {
+  .gh-crGrid, .gh-crLoop { grid-template-columns: 1fr; }
+  .gh-crCard h3 { font-size: 21px; }
+  .gh-hero h1 { font-size: clamp(39px, 10vw, 56px); }
+}
