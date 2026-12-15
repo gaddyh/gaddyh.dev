@@ -1,6 +1,6 @@
 # gaddyh.dev
 
-The personal site of Gaddy H. — independent AI engineer and product builder.
+The personal site of Gaddy H. — independent AI reliability engineer, focused on evaluation-driven development and Continuous Reliability (CR).
 
 ## Stack
 
